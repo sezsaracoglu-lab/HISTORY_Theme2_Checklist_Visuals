@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theme 2 · History of Psychology — Visual Study Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0e0c;--bg2:#161410;--panel:#1c1916;--panel2:#221e19;
+  --ink:#ece6db;--ink-soft:#b8b0a2;--ink-faint:#8a8073;
+  --gold:#c9a96e;--gold-bright:#e3c891;--gold-deep:#9c8049;
+  --line:#34302a;--line-soft:#2a2622;
+  --green:#6fae73;--green-bg:#1d2c1e;--red:#c77b6b;--red-bg:#2c1d1a;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;
+  --radius:14px;--shadow:0 18px 50px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(1200px 700px at 78% -8%,#1a1713 0%,var(--bg) 55%) fixed,var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;min-height:100vh}
+::selection{background:var(--gold);color:#1a1610}
+*::-webkit-scrollbar{width:11px;height:11px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:#332e28;border-radius:8px;border:3px solid var(--bg)}
+*::-webkit-scrollbar-thumb:hover{background:#473f36}
+.sidebar{width:256px;flex:0 0 256px;background:linear-gradient(180deg,#13110e,#100e0b);border-right:1px solid var(--line);padding:30px 20px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.brand{margin-bottom:22px}
+.brand .kicker{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+.brand h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.04;color:var(--ink);margin-top:7px}
+.brand h1 em{color:var(--gold);font-style:italic}
+.brand .sub{font-size:12px;color:var(--ink-faint);margin-top:8px;line-height:1.4}
+.nav-label{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint);margin:14px 6px 6px;font-weight:600}
+.navbtn{display:flex;align-items:center;gap:13px;width:100%;background:transparent;border:1px solid transparent;color:var(--ink-soft);font-family:var(--sans);font-size:14.5px;font-weight:500;padding:11px 13px;border-radius:11px;cursor:pointer;text-align:left;transition:.18s}
+.navbtn .ic{width:20px;height:20px;flex:0 0 20px;stroke:currentColor;fill:none;stroke-width:1.7;opacity:.85}
+.navbtn:hover{background:var(--panel);color:var(--ink)}
+.navbtn.active{background:linear-gradient(180deg,#241f18,#1d1914);color:var(--gold-bright);border-color:#3a3025}
+.navbtn.active .ic{opacity:1}
+.side-foot{margin-top:auto;font-size:11px;color:var(--ink-faint);border-top:1px solid var(--line-soft);padding-top:14px;line-height:1.5}
+.side-foot b{color:var(--gold-deep)}
+.main{flex:1;min-width:0;height:100vh;overflow-y:auto;scroll-behavior:smooth}
+.view{display:none;padding:42px 52px 90px;max-width:1280px;margin:0 auto;animation:fade .4s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view-head{margin-bottom:30px;border-bottom:1px solid var(--line);padding-bottom:22px}
+.view-head .kicker{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+.view-head h2{font-family:var(--serif);font-size:44px;font-weight:600;line-height:1.05;margin-top:8px}
+.view-head h2 em{font-style:italic;color:var(--gold)}
+.view-head p{color:var(--ink-soft);max-width:760px;margin-top:12px;font-size:15px}
+.ov-section-label{font-family:var(--serif);font-size:24px;color:var(--gold);font-style:italic;margin:30px 0 4px;display:flex;align-items:baseline;gap:12px}
+.ov-section-label .cn{font-family:var(--sans);font-style:normal;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--gold-deep);background:#221d16;border:1px solid #352c20;border-radius:30px;padding:3px 10px}
+.ov-section-rule{height:1px;background:linear-gradient(90deg,var(--gold-deep),transparent);margin-bottom:18px;opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:var(--gold-deep);box-shadow:var(--shadow)}
+.card::after{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--gold),transparent);opacity:0;transition:.2s}
+.card:hover::after{opacity:1}
+.card .num{font-family:var(--serif);font-size:13px;color:var(--gold-deep);font-weight:600;letter-spacing:.05em}
+.card h3{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.12;margin:6px 0 9px;color:var(--ink)}
+.card p{font-size:12.5px;color:var(--ink-faint);line-height:1.45}
+.card .tag{display:inline-block;margin-top:13px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:#221d16;border:1px solid #352c20;border-radius:30px;padding:4px 10px;font-weight:600}
+.lesson-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.lesson-select{background:var(--panel);border:1px solid var(--line);color:var(--ink);font-family:var(--sans);font-size:14px;font-weight:500;padding:10px 14px;border-radius:10px;cursor:pointer;max-width:460px}
+.lp-btn{background:var(--panel);border:1px solid var(--line);color:var(--ink-soft);width:42px;height:42px;border-radius:10px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:.18s}
+.lp-btn:hover{background:var(--panel2);color:var(--gold);border-color:var(--gold-deep)}
+.lp-count{font-size:12.5px;color:var(--ink-faint);margin-left:auto}
+.lesson-shell{background:linear-gradient(180deg,#15120f,#110f0c);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.lesson-top{padding:24px 30px 18px;border-bottom:1px solid var(--line-soft);background:linear-gradient(180deg,#1b1712,transparent)}
+.lesson-top .ltag{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+.lesson-top h3{font-family:var(--serif);font-size:33px;font-weight:600;line-height:1.06;margin-top:6px}
+.lesson-top h3 em{font-style:italic;color:var(--gold)}
+.lesson-body{display:grid;grid-template-columns:60% 40%;gap:0;align-items:stretch}
+@media(max-width:1050px){.lesson-body{grid-template-columns:1fr}}
+.diagram-wrap{padding:26px;background:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(201,169,110,.035) 28px),radial-gradient(600px 360px at 50% 35%,#191510,#100e0b);display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line-soft);min-height:540px}
+.diagram-wrap svg{width:100%;height:auto;max-height:580px;display:block}
+.lesson-side{padding:28px 30px;display:flex;flex-direction:column;gap:18px}
+.side-h{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:8px}
+.side-h::after{content:"";flex:1;height:1px;background:var(--line)}
+ul.points{list-style:none;display:flex;flex-direction:column;gap:13px}
+ul.points li{position:relative;padding-left:30px;font-size:14.5px;color:var(--ink);line-height:1.5}
+ul.points li .b{position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:6px;background:#221d16;border:1px solid #3a3025;color:var(--gold);font-family:var(--serif);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+ul.points li b{color:var(--gold-bright);font-weight:600}
+.hook{margin-top:auto;background:linear-gradient(180deg,#221c13,#1a160f);border:1px solid #3a3025;border-left:3px solid var(--gold);border-radius:12px;padding:16px 18px}
+.hook .hl{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;display:flex;align-items:center;gap:7px}
+.hook p{font-family:var(--serif);font-size:18.5px;font-style:italic;color:var(--ink);margin-top:7px;line-height:1.35}
+.exam{background:#15120f;border:1px dashed #3a3025;border-radius:10px;padding:12px 15px;font-size:13px;color:var(--ink-soft)}
+.exam b{color:var(--gold)}
+svg text{font-family:var(--sans)}
+.svg-title{font-family:'Cormorant Garamond',serif;font-weight:600}
+.fc-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--ink-soft);font-family:var(--sans);font-size:12.5px;font-weight:500;padding:8px 15px;border-radius:30px;cursor:pointer;transition:.16s}
+.chip:hover{color:var(--ink);border-color:var(--gold-deep)}
+.chip.active{background:linear-gradient(180deg,#2a2218,#211c15);color:var(--gold-bright);border-color:var(--gold-deep)}
+.btn{background:linear-gradient(180deg,#241d14,#1b160f);border:1px solid #3a3025;color:var(--gold-bright);font-family:var(--sans);font-weight:600;font-size:13px;padding:9px 17px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.16s}
+.btn:hover{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,110,.08)}
+.btn .ic{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.fc-counter{font-size:12.5px;color:var(--ink-faint);margin-left:auto}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.flip{perspective:1400px;height:215px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:22px;display:flex;flex-direction:column;border:1px solid var(--line)}
+.face-f{background:linear-gradient(155deg,var(--panel),var(--bg2))}
+.face-b{background:linear-gradient(155deg,#211a12,#17130d);transform:rotateY(180deg);border-color:#3a3025}
+.face .ftag{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);font-weight:700}
+.face-f .q{font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.18;margin-top:auto;margin-bottom:auto;color:var(--ink)}
+.face-b .a{font-size:13.5px;line-height:1.5;color:var(--ink);margin-top:10px;overflow-y:auto}
+.face-b .a b{color:var(--gold-bright)}
+.face .hint{font-size:10.5px;color:var(--ink-faint);margin-top:auto;display:flex;align-items:center;gap:6px}
+.face .hint .ic{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+.mcq-progress{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.bar{flex:1;height:8px;background:var(--panel);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold));transition:width .4s}
+.mcq-score{font-size:13px;color:var(--ink-soft);font-weight:500;white-space:nowrap}
+.mcq-score b{color:var(--gold-bright);font-family:var(--serif);font-size:17px}
+.q-card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:18px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.q-card .qn{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);font-weight:700}
+.q-card .qt{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.22;margin:8px 0 18px;color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:13px;background:#15120f;border:1px solid var(--line);border-radius:11px;padding:13px 16px;cursor:pointer;transition:.15s;font-size:14.5px;color:var(--ink)}
+.opt:hover{border-color:var(--gold-deep);background:#1a1611}
+.opt .key{flex:0 0 24px;width:24px;height:24px;border-radius:7px;background:#221d16;border:1px solid #3a3025;color:var(--gold);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;font-family:var(--serif)}
+.opt.correct{background:var(--green-bg);border-color:var(--green);color:#cfe6cf}
+.opt.correct .key{background:var(--green);border-color:var(--green);color:#12240f}
+.opt.wrong{background:var(--red-bg);border-color:var(--red);color:#eccdc5}
+.opt.wrong .key{background:var(--red);border-color:var(--red);color:#2a120c}
+.opt.locked{cursor:default}
+.explain{margin-top:16px;border-radius:11px;padding:14px 17px;font-size:13.5px;line-height:1.5;display:none}
+.explain.show{display:block;animation:fade .35s}
+.explain.ok{background:var(--green-bg);border:1px solid #355a37}
+.explain.no{background:var(--red-bg);border:1px solid #5a3730}
+.explain .et{font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px}
+.explain.ok .et{color:var(--green)}
+.explain.no .et{color:var(--red)}
+.explain b{color:var(--gold-bright)}
+.mcq-end{text-align:center;padding:40px;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:16px;margin-top:10px}
+.mcq-end h3{font-family:var(--serif);font-size:40px;color:var(--gold)}
+.mcq-end p{color:var(--ink-soft);margin:10px 0 20px}
+@media(max-width:720px){.sidebar{display:none}.view{padding:26px 18px 70px}.lesson-body{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">
+    <div class="kicker">Erasmus · IBP</div>
+    <h1>Theme&nbsp;2<br><em>History of Psychology</em></h1>
+    <div class="sub">Structured exactly to your study checklist.</div>
+  </div>
+  <div class="nav-label">Study Modes</div>
+  <button class="navbtn active" data-view="overview"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</button>
+  <button class="navbtn" data-view="lessons"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h7v18H6a2 2 0 0 1-2-2z"/><path d="M13 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg>Lessons</button>
+  <button class="navbtn" data-view="flashcards"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 9h6M7 13h4"/><path d="M21 7v10a2 2 0 0 1-2 2"/></svg>Flashcards</button>
+  <button class="navbtn" data-view="mcq"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a3 3 0 0 1 5.5 1.5c0 2-2.7 2.5-2.7 4"/><path d="M12 17.2v.01"/></svg>Exam MCQs</button>
+  <div class="side-foot" id="sideFoot"></div>
+</aside>
+<main class="main" id="main">
+  <section class="view active" id="overview">
+    <div class="view-head">
+      <div class="kicker">Start Here</div>
+      <h2>Your <em>checklist</em>, made visual</h2>
+      <p>Every lesson below maps to one bullet on your Theme 2 checklist, grouped under the same categories. The big diagram is the teaching tool &mdash; read it, then the five points, then lock in the memory hook. Click any card to open it.</p>
+    </div>
+    <div id="ov-content"></div>
+  </section>
+  <section class="view" id="lessons">
+    <div class="view-head">
+      <div class="kicker">Whiteboard Lessons</div>
+      <h2>One <em>big diagram</em> per checklist item</h2>
+      <p>Navigate with the arrows, the dropdown, or your ← → keys.</p>
+    </div>
+    <div class="lesson-bar">
+      <button class="lp-btn" id="prev" aria-label="Previous lesson">&lsaquo;</button>
+      <select class="lesson-select" id="lessonSelect"></select>
+      <button class="lp-btn" id="next" aria-label="Next lesson">&rsaquo;</button>
+      <span class="lp-count" id="lpCount"></span>
+    </div>
+    <div id="lesson-mount"></div>
+  </section>
+  <section class="view" id="flashcards">
+    <div class="view-head">
+      <div class="kicker">Active Recall</div>
+      <h2>Flip, <em>recall</em>, repeat</h2>
+      <p>Filter by checklist category, shuffle to break order-memory, reset to start clean.</p>
+    </div>
+    <div class="fc-controls" id="fc-filters"></div>
+    <div class="fc-controls" style="margin-bottom:24px">
+      <button class="btn" id="shuffle"><svg class="ic" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>Shuffle</button>
+      <button class="btn" id="resetfc"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset</button>
+      <span class="fc-counter" id="fcCount"></span>
+    </div>
+    <div class="fc-grid" id="fc-grid"></div>
+  </section>
+  <section class="view" id="mcq">
+    <div class="view-head">
+      <div class="kicker">Exam Simulation</div>
+      <h2>Test under <em>exam conditions</em></h2>
+      <p>Pick an answer for instant feedback and a full explanation. Your score updates live.</p>
+    </div>
+    <div class="mcq-progress">
+      <div class="bar"><i id="mcqBar"></i></div>
+      <div class="mcq-score">Score <b id="mcqScore">0</b> / <span id="mcqTotal">0</span></div>
+      <button class="btn" id="resetmcq"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Restart</button>
+    </div>
+    <div id="mcq-mount"></div>
+  </section>
+</main>
+<script id="data-lessons">
+const LESSONS=[
+{
+ id:'brain', sec:'Predecessors of Psychology', tag:'Early Brain Science',
+ title:'Early Brain Science: <em>Gall, Broca & Gage</em>',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="Brain localisation diagram">
+  <defs><marker id="ar1" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#c9a96e"/></marker></defs>
+  <text x="330" y="34" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="22">The big question: localisation of function</text>
+  <text x="330" y="56" text-anchor="middle" fill="#8a8073" font-size="12.5">"Is the mind ONE thing, or many separate parts mapped onto the brain?"</text>
+  <g transform="translate(330,300)">
+    <path d="M-110,-40 C-150,-95 -60,-130 0,-118 C70,-132 150,-92 118,-30 C150,0 132,55 92,70 C70,100 10,108 -30,92 C-95,108 -150,60 -120,10 C-140,-10 -132,-28 -110,-40 Z" fill="#221e19" stroke="#c9a96e" stroke-width="2.5"/>
+    <path d="M-95,-30 C-60,-50 -40,-10 -10,-30" fill="none" stroke="#5c5043" stroke-width="1.6"/>
+    <path d="M-70,30 C-30,10 10,40 50,18" fill="none" stroke="#5c5043" stroke-width="1.6"/>
+    <path d="M30,-50 C55,-30 60,10 95,-5" fill="none" stroke="#5c5043" stroke-width="1.6"/>
+    <ellipse cx="-72" cy="22" rx="26" ry="20" fill="#2c4a2e" stroke="#6fae73" stroke-width="2"/>
+    <text x="-72" y="26" text-anchor="middle" fill="#9fd6a2" font-size="10" font-weight="700">BROCA</text>
+    <line x1="-150" y1="120" x2="40" y2="-95" stroke="#c77b6b" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+    <circle cx="-150" cy="120" r="7" fill="#c77b6b"/>
+    <text x="0" y="-2" text-anchor="middle" fill="#8a8073" font-size="10">frontal lobe \u2192</text>
+  </g>
+  <g transform="translate(70,150)">
+    <circle cx="0" cy="0" r="34" fill="#1c1916" stroke="#9c8049" stroke-width="1.6"/>
+    ${[[-14,-18],[6,-22],[20,-6],[-20,2],[12,10],[-6,18]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="none" stroke="#c9a96e" stroke-width="1.2"/>`).join('')}
+    <text x="0" y="58" text-anchor="middle" fill="#e3c891" font-size="13" font-weight="700">Franz GALL</text>
+    <text x="0" y="74" text-anchor="middle" fill="#8a8073" font-size="10">Phrenology \u00b7 skull bumps</text>
+  </g>
+  <line x1="108" y1="170" x2="210" y2="250" stroke="#c9a96e" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#ar1)"/>
+  <text x="120" y="232" fill="#b8b0a2" font-size="10.5">"functions are localised\u2026</text>
+  <text x="120" y="247" fill="#c77b6b" font-size="10.5">\u2026but bumps = pseudoscience"</text>
+  <g transform="translate(170,470)">
+    <rect x="-58" y="-26" width="116" height="52" rx="9" fill="#1c1916" stroke="#6fae73" stroke-width="1.6"/>
+    <text x="0" y="-6" text-anchor="middle" fill="#9fd6a2" font-size="13" font-weight="700">Pierre BROCA</text>
+    <text x="0" y="11" text-anchor="middle" fill="#b8b0a2" font-size="9.5">patient "Tan" \u2014 could only</text>
+    <text x="0" y="22" text-anchor="middle" fill="#b8b0a2" font-size="9.5">say "tan" \u2192 speech PRODUCTION</text>
+  </g>
+  <line x1="220" y1="448" x2="256" y2="345" stroke="#6fae73" stroke-width="1.4" marker-end="url(#ar1)"/>
+  <g transform="translate(560,200)">
+    <rect x="-78" y="-30" width="156" height="76" rx="9" fill="#1c1916" stroke="#c77b6b" stroke-width="1.6"/>
+    <text x="0" y="-12" text-anchor="middle" fill="#e2a89b" font-size="13" font-weight="700">Phineas GAGE</text>
+    <text x="0" y="4" text-anchor="middle" fill="#b8b0a2" font-size="9.5">iron rod blew through frontal lobe</text>
+    <text x="0" y="18" text-anchor="middle" fill="#b8b0a2" font-size="9.5">survived \u2014 but personality CHANGED</text>
+    <text x="0" y="34" text-anchor="middle" fill="#c9a96e" font-size="9.5">\u2192 frontal lobe = personality/control</text>
+  </g>
+  <line x1="482" y1="230" x2="400" y2="250" stroke="#c77b6b" stroke-width="1.4" marker-end="url(#ar1)"/>
+  <rect x="60" y="514" width="540" height="34" rx="8" fill="#15120f" stroke="#3a3025"/>
+  <text x="330" y="535" text-anchor="middle" fill="#c9a96e" font-size="12">All three = evidence the mind maps onto brain tissue \u2014 the birth of biological psychology.</text>
+ </svg>`,
+ points:[
+  ['1','<b>Franz Gall \u2014 phrenology.</b> Claimed mental faculties sit in specific brain organs, readable as bumps on the skull. The localisation idea was right; the bump-reading method was pseudoscience.'],
+  ['2','<b>Pierre Broca \u2014 Broca\u2019s area.</b> His patient "Tan" could understand but only utter "tan". Autopsy showed damage to the left frontal region \u2192 that area controls <b>speech production</b>.'],
+  ['3','<b>Phineas Gage \u2014 frontal lobe.</b> An iron rod destroyed his frontal lobe; he lived but his personality transformed \u2192 frontal lobe governs personality and self-control.'],
+  ['4','<b>Shared logic.</b> Damage/structure in a region predicts a deficit in a function \u2014 the case-study method that founded biological psychology.'],
+  ['5','<b>Exam angle.</b> Know each name\u2019s ONE association (Gall=phrenology, Broca=speech, Gage=frontal/personality) and the theme: localisation of function.']
+ ],
+ hook:'GALL guesses with bumps \u00b7 BROCA finds the talker \u00b7 GAGE loses his temper.',
+ exam:'<b>Trap:</b> Gall\u2019s localisation idea was correct in spirit \u2014 only his evidence (skull bumps) was junk.'
+},
+{
+ id:'helmholtz', sec:'Predecessors of Psychology', tag:'Visual Perception',
+ title:'Visual Perception: <em>Hermann von Helmholtz</em>',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="Helmholtz diagram">
+  <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#c9a96e"/></marker></defs>
+  <text x="330" y="34" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="22">Two breakthroughs: measuring the mind & inferring the world</text>
+  <text x="40" y="76" fill="#c9a96e" font-size="13" font-weight="700">\u2460 Speed of the nerve impulse</text>
+  <text x="40" y="94" fill="#8a8073" font-size="11">The mind is not instant \u2014 neural signals take measurable TIME.</text>
+  <g transform="translate(0,118)">
+    <line x1="70" y1="0" x2="560" y2="0" stroke="#3a3025" stroke-width="10" stroke-linecap="round"/>
+    <line x1="70" y1="0" x2="560" y2="0" stroke="#c9a96e" stroke-width="2" stroke-dasharray="2 14"/>
+    <circle cx="70" cy="0" r="9" fill="#6fae73"/><text x="70" y="-18" text-anchor="middle" fill="#9fd6a2" font-size="10">stimulus</text>
+    <circle cx="560" cy="0" r="9" fill="#c77b6b"/><text x="560" y="-18" text-anchor="middle" fill="#e2a89b" font-size="10">response</text>
+    <circle cx="300" cy="0" r="6" fill="#e3c891"/><path d="M300 0 l40 0" stroke="#e3c891" stroke-width="2" marker-end="url(#ar2)"/>
+    <text x="315" y="26" text-anchor="middle" fill="#c9a96e" font-size="11">\u2248 27 m/s (in frog nerve)</text>
+  </g>
+  <line x1="40" y1="180" x2="620" y2="180" stroke="#2a2622"/>
+  <text x="40" y="214" fill="#c9a96e" font-size="13" font-weight="700">\u2461 Unconscious inference</text>
+  <text x="40" y="232" fill="#8a8073" font-size="11">The eye gives an incomplete 2-D image; the brain unconsciously GUESSES the 3-D world.</text>
+  <g transform="translate(0,250)">
+    <g transform="translate(120,120)">
+      <path d="M-46,0 C-26,-30 26,-30 46,0 C26,30 -26,30 -46,0 Z" fill="#1c1916" stroke="#c9a96e" stroke-width="2"/>
+      <circle cx="0" cy="0" r="15" fill="#221e19" stroke="#e3c891" stroke-width="2"/>
+      <circle cx="0" cy="0" r="6" fill="#0f0e0c"/>
+      <text x="0" y="48" text-anchor="middle" fill="#b8b0a2" font-size="10">retinal image (flat, ambiguous)</text>
+    </g>
+    <line x1="185" y1="120" x2="300" y2="120" stroke="#c9a96e" stroke-width="2" marker-end="url(#ar2)"/>
+    <rect x="300" y="92" width="150" height="56" rx="10" fill="#221e19" stroke="#e3c891" stroke-width="1.8"/>
+    <text x="375" y="116" text-anchor="middle" fill="#e3c891" font-size="12" font-weight="700">UNCONSCIOUS</text>
+    <text x="375" y="133" text-anchor="middle" fill="#e3c891" font-size="12" font-weight="700">INFERENCE</text>
+    <line x1="450" y1="120" x2="520" y2="120" stroke="#c9a96e" stroke-width="2" marker-end="url(#ar2)"/>
+    <g transform="translate(575,120)">
+      <rect x="-22" y="-18" width="34" height="34" fill="none" stroke="#6fae73" stroke-width="2"/>
+      <rect x="-12" y="-28" width="34" height="34" fill="none" stroke="#6fae73" stroke-width="2"/>
+      <line x1="-22" y1="-18" x2="-12" y2="-28" stroke="#6fae73" stroke-width="2"/>
+      <line x1="12" y1="-18" x2="22" y2="-28" stroke="#6fae73" stroke-width="2"/>
+      <line x1="12" y1="16" x2="22" y2="6" stroke="#6fae73" stroke-width="2"/>
+      <line x1="-22" y1="16" x2="-12" y2="6" stroke="#6fae73" stroke-width="2"/>
+      <text x="5" y="46" text-anchor="middle" fill="#9fd6a2" font-size="10">perceived 3-D object</text>
+    </g>
+  </g>
+  <rect x="60" y="516" width="540" height="34" rx="8" fill="#15120f" stroke="#3a3025"/>
+  <text x="330" y="537" text-anchor="middle" fill="#c9a96e" font-size="12">Perception = active construction, not passive reception. Mental events can be timed.</text>
+ </svg>`,
+ points:[
+  ['1','<b>Nerve impulse has a speed.</b> Helmholtz measured neural conduction (~27 m/s in frogs), proving mental/physiological processes take <b>measurable time</b> \u2014 not instantaneous or "spiritual".'],
+  ['2','<b>This made the mind measurable.</b> If signals take time, reaction time becomes a window into mental processing \u2014 directly enabling Donders\u2019 work (next lesson).'],
+  ['3','<b>Unconscious inference.</b> The retinal image is flat and ambiguous; the brain automatically <b>infers</b> the most likely 3-D scene without us noticing.'],
+  ['4','<b>Perception is constructive.</b> We don\u2019t passively receive the world \u2014 we build it from incomplete data plus past experience.'],
+  ['5','<b>Exam angle.</b> Pair Helmholtz with two ideas: (a) measuring nerve speed, (b) unconscious inference in vision.']
+ ],
+ hook:'Helmholtz TIMED the nerve and let the brain GUESS the picture.',
+ exam:'<b>Link forward:</b> measuring nerve speed \u2192 Donders\u2019 reaction-time subtraction \u2192 mental chronometry.'
+},
+{
+ id:'donders', sec:'Predecessors of Psychology', tag:'Method of Subtraction',
+ title:'Franz C. Donders: <em>Method of Subtraction</em>',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="Donders subtraction method">
+  <defs><marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#c9a96e"/></marker></defs>
+  <text x="330" y="34" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="22">How to time an invisible mental step</text>
+  <text x="330" y="55" text-anchor="middle" fill="#8a8073" font-size="12">Measure two tasks. The harder one has an EXTRA mental step. Subtract \u2192 the step\u2019s duration.</text>
+  <g transform="translate(60,100)">
+    <rect x="0" y="0" width="540" height="78" rx="11" fill="#1c1916" stroke="#6fae73" stroke-width="1.6"/>
+    <text x="16" y="24" fill="#9fd6a2" font-size="12.5" font-weight="700">Task A \u00b7 Simple reaction</text>
+    <text x="16" y="42" fill="#b8b0a2" font-size="10.5">One light \u2192 press the one button.</text>
+    <g transform="translate(150,55)" font-size="9.5">
+      <rect x="0" y="-14" width="80" height="22" rx="5" fill="#221e19" stroke="#3a3025"/><text x="40" y="1" text-anchor="middle" fill="#ece6db">DETECT</text>
+      <line x1="80" y1="-3" x2="118" y2="-3" stroke="#6fae73" stroke-width="1.5" marker-end="url(#ar3)"/>
+      <rect x="120" y="-14" width="80" height="22" rx="5" fill="#221e19" stroke="#3a3025"/><text x="160" y="1" text-anchor="middle" fill="#ece6db">RESPOND</text>
+    </g>
+    <text x="500" y="46" text-anchor="middle" fill="#e3c891" font-size="15" font-weight="700">= 200 ms</text>
+  </g>
+  <g transform="translate(60,200)">
+    <rect x="0" y="0" width="540" height="78" rx="11" fill="#1c1916" stroke="#7fa6c9" stroke-width="1.6"/>
+    <text x="16" y="24" fill="#a6c4e0" font-size="12.5" font-weight="700">Task B \u00b7 Choice reaction</text>
+    <text x="16" y="42" fill="#b8b0a2" font-size="10.5">Several lights \u2192 press the MATCHING button (extra: choosing).</text>
+    <g transform="translate(110,55)" font-size="9.5">
+      <rect x="0" y="-14" width="70" height="22" rx="5" fill="#221e19" stroke="#3a3025"/><text x="35" y="1" text-anchor="middle" fill="#ece6db">DETECT</text>
+      <line x1="70" y1="-3" x2="100" y2="-3" stroke="#7fa6c9" stroke-width="1.5" marker-end="url(#ar3)"/>
+      <rect x="102" y="-14" width="70" height="22" rx="5" fill="#2c3a4a" stroke="#7fa6c9"/><text x="137" y="1" text-anchor="middle" fill="#cfe0f0">CHOOSE</text>
+      <line x1="172" y1="-3" x2="202" y2="-3" stroke="#7fa6c9" stroke-width="1.5" marker-end="url(#ar3)"/>
+      <rect x="204" y="-14" width="80" height="22" rx="5" fill="#221e19" stroke="#3a3025"/><text x="244" y="1" text-anchor="middle" fill="#ece6db">RESPOND</text>
+    </g>
+    <text x="500" y="46" text-anchor="middle" fill="#e3c891" font-size="15" font-weight="700">= 280 ms</text>
+  </g>
+  <text x="330" y="330" text-anchor="middle" fill="#c9a96e" font-size="40" font-weight="700">\u2212</text>
+  <line x1="120" y1="360" x2="540" y2="360" stroke="#c9a96e" stroke-width="2"/>
+  <g transform="translate(60,378)">
+    <rect x="0" y="0" width="540" height="84" rx="12" fill="#221c13" stroke="#c9a96e" stroke-width="2"/>
+    <text x="270" y="32" text-anchor="middle" fill="#e3c891" font-size="14" font-weight="700">280 ms \u2212 200 ms = 80 ms</text>
+    <text x="270" y="58" text-anchor="middle" fill="#ece6db" font-size="13">= the time taken by the hidden mental act of CHOOSING</text>
+    <text x="270" y="74" text-anchor="middle" fill="#8a8073" font-size="10.5">First experimental measurement of the speed of thought (1868)</text>
+  </g>
+  <rect x="60" y="500" width="540" height="40" rx="8" fill="#15120f" stroke="#3a3025"/>
+  <text x="330" y="518" text-anchor="middle" fill="#c9a96e" font-size="12">Assumption (its weakness): adding a stage doesn\u2019t change the others \u2014 "pure insertion".</text>
+  <text x="330" y="533" text-anchor="middle" fill="#8a8073" font-size="11">Still the ancestor of every reaction-time study in cognitive psychology.</text>
+ </svg>`,
+ points:[
+  ['1','<b>The goal.</b> Put a number on an invisible mental step (like "choosing") that you can\u2019t observe directly.'],
+  ['2','<b>The method.</b> Time a simple task and a slightly harder task that differs by exactly <b>one extra mental stage</b>.'],
+  ['3','<b>The subtraction.</b> Harder time \u2212 simpler time = the duration of that extra stage (e.g. 280 \u2212 200 = 80 ms for choice).'],
+  ['4','<b>Why it matters.</b> First quantitative measurement of mental processing \u2014 "mental chronometry", the root of modern reaction-time research.'],
+  ['5','<b>The catch.</b> Assumes "pure insertion": that inserting a stage leaves the others unchanged. If that fails, the subtraction is invalid.']
+ ],
+ hook:'Two stopwatches, one subtraction = the price of a thought in milliseconds.',
+ exam:'<b>Keyword:</b> "method of subtraction" / "mental chronometry". Weakness = the pure-insertion assumption.'
+},
+{
+ id:'galton', sec:'Psychometrics in Europe', tag:'Francis Galton',
+ title:'Francis <em>Galton</em>',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="Galton diagram">
+  <text x="330" y="32" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="22">Measuring how people DIFFER</text>
+  <text x="330" y="53" text-anchor="middle" fill="#8a8073" font-size="12">Where Wundt sought the average mind, Galton studied variation between individuals.</text>
+  <g transform="translate(0,70)">
+    <path d="M70,250 C190,250 200,70 330,70 C460,70 470,250 590,250" fill="none" stroke="#c9a96e" stroke-width="2.5"/>
+    <path d="M70,250 C190,250 200,70 330,70 C460,70 470,250 590,250 L590,250 L70,250 Z" fill="#c9a96e" opacity=".06"/>
+    <line x1="70" y1="250" x2="590" y2="250" stroke="#3a3025" stroke-width="1.5"/>
+    <line x1="330" y1="250" x2="330" y2="74" stroke="#6fae73" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <text x="330" y="268" text-anchor="middle" fill="#9fd6a2" font-size="10">mean</text>
+    <text x="150" y="268" text-anchor="middle" fill="#8a8073" font-size="10">low</text>
+    <text x="510" y="268" text-anchor="middle" fill="#8a8073" font-size="10">high</text>
+    <text x="600" y="252" fill="#8a8073" font-size="10">trait</text>
+    <text x="330" y="120" text-anchor="middle" fill="#e3c891" font-size="13" font-weight="700">Normal distribution</text>
+    <text x="330" y="138" text-anchor="middle" fill="#b8b0a2" font-size="10">human traits spread on a bell curve</text>
+  </g>
+  <g font-size="11" transform="translate(0,350)">
+    <g transform="translate(60,0)"><rect width="250" height="62" rx="10" fill="#1c1916" stroke="#3a3025"/><text x="14" y="24" fill="#e3c891" font-size="12" font-weight="700">Correlation &amp; regression</text><text x="14" y="44" fill="#b8b0a2">invented stats to relate two measures</text></g>
+    <g transform="translate(350,0)"><rect width="250" height="62" rx="10" fill="#1c1916" stroke="#3a3025"/><text x="14" y="24" fill="#e3c891" font-size="12" font-weight="700">Nature vs nurture</text><text x="14" y="44" fill="#b8b0a2">coined the phrase; studied heredity</text></g>
+    <g transform="translate(60,74)"><rect width="250" height="62" rx="10" fill="#1c1916" stroke="#3a3025"/><text x="14" y="24" fill="#e3c891" font-size="12" font-weight="700">Mental testing / anthropometry</text><text x="14" y="44" fill="#b8b0a2">reaction time, senses as proxy for ability</text></g>
+    <g transform="translate(350,74)"><rect width="250" height="62" rx="10" fill="#2c1d1a" stroke="#c77b6b"/><text x="14" y="24" fill="#e2a89b" font-size="12" font-weight="700">Eugenics \u26a0</text><text x="14" y="44" fill="#b8b0a2">coined it \u2014 discredited, unethical legacy</text></g>
+  </g>
+  <rect x="60" y="516" width="540" height="32" rx="8" fill="#15120f" stroke="#3a3025"/>
+  <text x="330" y="537" text-anchor="middle" fill="#c9a96e" font-size="12">Founder of psychometrics: the statistical study of individual differences.</text>
+ </svg>`,
+ points:[
+  ['1','<b>Studied differences, not the average.</b> Galton shifted focus from the "general mind" (Wundt) to how individuals <b>vary</b> from one another.'],
+  ['2','<b>The normal distribution.</b> He showed psychological traits spread across a bell curve around a mean.'],
+  ['3','<b>Statistical tools.</b> Pioneered <b>correlation</b> and regression \u2014 still the backbone of psychometrics.'],
+  ['4','<b>Nature vs nurture.</b> He coined the phrase and championed heredity (over-strongly). His <b>eugenics</b> ideas are now condemned.'],
+  ['5','<b>Exam angle.</b> Galton = founder of mental testing & individual differences; remember the ethical black mark of eugenics.']
+ ],
+ hook:'Galton put PEOPLE on a bell curve \u2014 and invented correlation to compare them.',
+ exam:'<b>Contrast:</b> Wundt = the typical mind (pure science) \u00b7 Galton = differences between minds (psychometrics).'
+},
+{
+ id:'binet', sec:'Psychometrics in Europe', tag:'Alfred Binet',
+ title:'Alfred <em>Binet</em> & the first IQ test',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="Binet diagram">
+  <defs><marker id="ar5" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#c9a96e"/></marker></defs>
+  <text x="330" y="32" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="22">A practical test for a practical problem</text>
+  <text x="330" y="53" text-anchor="middle" fill="#8a8073" font-size="12">France introduces universal schooling \u2192 who needs extra help? (1904 commission)</text>
+  <g transform="translate(230,72)"><rect width="200" height="48" rx="10" fill="#1c1916" stroke="#7fa6c9" stroke-width="1.6"/><text x="100" y="20" text-anchor="middle" fill="#a6c4e0" font-size="11" font-weight="700">Govt problem (1904)</text><text x="100" y="37" text-anchor="middle" fill="#b8b0a2" font-size="10">identify children needing support</text></g>
+  <line x1="330" y1="120" x2="330" y2="150" stroke="#c9a96e" stroke-width="1.6" marker-end="url(#ar5)"/>
+  <g transform="translate(180,155)"><rect width="300" height="56" rx="10" fill="#221e19" stroke="#e3c891" stroke-width="1.8"/><text x="150" y="23" text-anchor="middle" fill="#e3c891" font-size="12.5" font-weight="700">Binet &amp; Simon scale (1905)</text><text x="150" y="42" text-anchor="middle" fill="#b8b0a2" font-size="10">~30 graded tasks of higher mental faculties</text></g>
+  <g transform="translate(70,235)">
+    <text x="0" y="0" fill="#c9a96e" font-size="12" font-weight="700">Mental age</text>
+    <text x="0" y="17" fill="#8a8073" font-size="10">child solves tasks typical of age ___</text>
+    ${[0,1,2,3,4].map(i=>`<g transform="translate(0,${40+i*38})"><rect x="0" y="0" width="210" height="28" rx="6" fill="${i===2?'#2c4a2e':'#1c1916'}" stroke="${i===2?'#6fae73':'#3a3025'}"/><text x="12" y="19" fill="${i===2?'#9fd6a2':'#b8b0a2'}" font-size="10.5">age ${6+i} tasks ${i===2?'\u2190 this child\u2019s ceiling':''}</text></g>`).join('')}
+  </g>
+  <g transform="translate(360,250)" font-size="10.5">
+    <g><rect width="240" height="58" rx="9" fill="#1c1916" stroke="#3a3025"/><text x="14" y="22" fill="#e3c891" font-size="11.5" font-weight="700">Many faculties, not one</text><text x="14" y="40" fill="#b8b0a2">NOT a single "g" (that was Spearman,</text><text x="14" y="52" fill="#b8b0a2">~20 yrs later, via factor analysis)</text></g>
+    <g transform="translate(0,72)"><rect width="240" height="58" rx="9" fill="#1c1916" stroke="#3a3025"/><text x="14" y="22" fill="#e3c891" font-size="11.5" font-weight="700">Intelligence is changeable</text><text x="14" y="40" fill="#b8b0a2">test = guide for teaching,</text><text x="14" y="52" fill="#b8b0a2">NOT a fixed label on the child</text></g>
+    <g transform="translate(0,144)"><rect width="240" height="44" rx="9" fill="#2c1d1a" stroke="#c77b6b"/><text x="14" y="20" fill="#e2a89b" font-size="11.5" font-weight="700">Later misuse \u26a0</text><text x="14" y="37" fill="#b8b0a2">used to sort & exclude children</text></g>
+  </g>
+  <rect x="60" y="516" width="540" height="32" rx="8" fill="#15120f" stroke="#3a3025"/>
+  <text x="330" y="537" text-anchor="middle" fill="#c9a96e" font-size="12">Binet\u2019s tests survive almost unchanged today \u2014 applied psychology solving a real problem.</text>
+ </svg>`,
+ points:[
+  ['1','<b>Born from a real need.</b> France\u2019s new universal schooling needed to identify children who couldn\u2019t cope with standard teaching \u2014 Binet joined the 1904 commission.'],
+  ['2','<b>Binet & Simon scale (1905).</b> ~30 graded tasks measuring higher mental faculties, revised 1908 & 1911.'],
+  ['3','<b>Many faculties, not one.</b> Binet did NOT believe in a single general intelligence \u2014 the "g factor" came later from Charles <b>Spearman</b> via factor analysis.'],
+  ['4','<b>A guide, not a label.</b> Binet saw scores as tools to help teaching, not fixed verdicts \u2014 unlike the later, harsher uses of IQ.'],
+  ['5','<b>Exam angle.</b> Applied psychology par excellence: real problem \u2192 measurement tool. Contrast Binet (many faculties) with Spearman (single g).']
+ ],
+ hook:'Binet built a LADDER of tasks to find each child\u2019s mental age \u2014 to help, not to brand.',
+ exam:'<b>Contrast:</b> Binet = many faculties \u00b7 Spearman = one general "g" (factor analysis, ~20 yrs later).'
+},
+{
+ id:'james', sec:'American Psychology', tag:'William James',
+ title:'William James & the <em>function</em> of mind',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="William James diagram">
+  <defs><marker id="ar6" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#c9a96e"/></marker></defs>
+  <text x="330" y="32" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="22">The mind is for DOING, not just being</text>
+  <text x="330" y="53" text-anchor="middle" fill="#8a8073" font-size="12">"Father of American psychology" \u2014 first US course 1872, Principles of Psychology 1890.</text>
+  <g transform="translate(70,80)"><rect width="150" height="44" rx="9" fill="#1c1916" stroke="#3a3025"/><text x="75" y="20" text-anchor="middle" fill="#c9a96e" font-size="11" font-weight="700">Darwin</text><text x="75" y="36" text-anchor="middle" fill="#b8b0a2" font-size="9.5">traits are adaptive</text></g>
+  <g transform="translate(440,80)"><rect width="150" height="44" rx="9" fill="#1c1916" stroke="#3a3025"/><text x="75" y="20" text-anchor="middle" fill="#c9a96e" font-size="11" font-weight="700">Peirce \u2014 pragmatism</text><text x="75" y="36" text-anchor="middle" fill="#b8b0a2" font-size="9.5">ideas judged by use</text></g>
+  <line x1="150" y1="124" x2="280" y2="160" stroke="#c9a96e" stroke-width="1.4" marker-end="url(#ar6)"/>
+  <line x1="510" y1="124" x2="380" y2="160" stroke="#c9a96e" stroke-width="1.4" marker-end="url(#ar6)"/>
+  <g transform="translate(210,165)"><rect width="240" height="58" rx="11" fill="#221c13" stroke="#e3c891" stroke-width="2"/><text x="120" y="25" text-anchor="middle" fill="#e3c891" font-size="13" font-weight="700">Consciousness has a FUNCTION</text><text x="120" y="44" text-anchor="middle" fill="#b8b0a2" font-size="10">it exists because it helps us survive</text></g>
+  <g transform="translate(0,250)">
+    <text x="70" y="0" fill="#c9a96e" font-size="12" font-weight="700">Stream of consciousness</text>
+    <text x="70" y="16" fill="#8a8073" font-size="10">a continuous FLOW (vs Wundt\u2019s separate "bricks")</text>
+    <path d="M70,46 C160,26 200,66 290,46 C380,26 420,66 510,46 C560,38 580,44 590,46" fill="none" stroke="#7fa6c9" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+    <text x="330" y="70" text-anchor="middle" fill="#a6c4e0" font-size="9.5">flows, never the same twice \u2014 "coalescence" not "brick wall"</text>
+  </g>
+  <g transform="translate(70,335)">
+    <text x="0" y="0" fill="#c9a96e" font-size="12" font-weight="700">Applied to education (Talks to Teachers, 1899)</text>
+    <g font-size="10" transform="translate(0,16)">
+      <g><rect width="165" height="50" rx="8" fill="#1c1916" stroke="#3a3025"/><text x="12" y="20" fill="#e3c891" font-size="10.5" font-weight="700">Native reactions \u2192 habits</text><text x="12" y="38" fill="#b8b0a2">build good habits from instincts</text></g>
+      <g transform="translate(178,0)"><rect width="165" height="50" rx="8" fill="#1c1916" stroke="#3a3025"/><text x="12" y="20" fill="#e3c891" font-size="10.5" font-weight="700">Learn by association</text><text x="12" y="38" fill="#b8b0a2">connect new to old; no "cramming"</text></g>
+      <g transform="translate(356,0)"><rect width="165" height="50" rx="8" fill="#2c1d1a" stroke="#c77b6b"/><text x="12" y="20" fill="#e2a89b" font-size="10.5" font-weight="700">But UNTESTED</text><text x="12" y="38" fill="#b8b0a2">advice from theory, not experiment</text></g>
+    </g>
+  </g>
+  <rect x="60" y="470" width="540" height="76" rx="10" fill="#15120f" stroke="#3a3025"/>
+  <text x="330" y="494" text-anchor="middle" fill="#c9a96e" font-size="12">James launches FUNCTIONALISM: study what the mind is FOR.</text>
+  <text x="330" y="514" text-anchor="middle" fill="#b8b0a2" font-size="10.5">Developed by Dewey & Angell at Chicago; Angell coined "functionalism" (APA, 1906).</text>
+  <text x="330" y="532" text-anchor="middle" fill="#8a8073" font-size="10">vs Wundt/Titchener\u2019s structuralism \u2014 see the "American vs European" lessons.</text>
+ </svg>`,
+ points:[
+  ['1','<b>The mind has a function.</b> Influenced by Darwin (adaptation) and Peirce (pragmatism), James argued consciousness exists because it <b>helps us act and survive</b>.'],
+  ['2','<b>Stream of consciousness.</b> Experience is a continuous flowing stream ("coalescence"), not Wundt\u2019s separate building-blocks ("brick wall").'],
+  ['3','<b>Functionalism.</b> Study what the mind is <b>for</b>, not just its structure. Later developed by Dewey & Angell at Chicago; Angell coined the term.'],
+  ['4','<b>Applied to education.</b> In <i>Talks to Teachers</i> he advised building habits from "native reactions" and learning by association \u2014 but never <b>tested</b> his advice.'],
+  ['5','<b>Exam angle.</b> James = father of US (applied) psychology + functionalism + stream of consciousness. Weakness: theory without experiment.']
+ ],
+ hook:'James asks "what is the mind FOR?" \u2014 a stream that flows, built to help you act.',
+ exam:'<b>Note:</b> first US psychology course (1872, Harvard) predates Wundt\u2019s Leipzig teaching \u2014 but wasn\u2019t yet scientific.'
+},
+{
+ id:'munsterberg', sec:'Applied Psychology', tag:'Hugo M\u00fcnsterberg',
+ title:'Hugo <em>M\u00fcnsterberg</em> & forensic psychology',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="Munsterberg forensic psychology">
+  <defs><marker id="arm" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#c9a96e"/></marker></defs>
+  <text x="330" y="32" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="22">"Father of applied psychology" \u2014 in the courtroom</text>
+  <text x="330" y="53" text-anchor="middle" fill="#8a8073" font-size="12">A critic of Wundt\u2019s "pure" science; book On the Witness Stand (1908).</text>
+  <g transform="translate(255,70)"><rect width="150" height="50" rx="10" fill="#221c13" stroke="#e3c891" stroke-width="1.8"/><text x="75" y="22" text-anchor="middle" fill="#e3c891" font-size="12" font-weight="700">CORE FINDING</text><text x="75" y="39" text-anchor="middle" fill="#b8b0a2" font-size="9.5">eyewitnesses are UNRELIABLE</text></g>
+  <line x1="200" y1="120" x2="120" y2="160" stroke="#c9a96e" stroke-width="1.4" marker-end="url(#arm)"/>
+  <line x1="300" y1="120" x2="270" y2="160" stroke="#c9a96e" stroke-width="1.4" marker-end="url(#arm)"/>
+  <line x1="360" y1="120" x2="430" y2="160" stroke="#c9a96e" stroke-width="1.4" marker-end="url(#arm)"/>
+  <line x1="405" y1="118" x2="560" y2="160" stroke="#c9a96e" stroke-width="1.4" marker-end="url(#arm)"/>
+  <g font-size="9.6">
+    <g transform="translate(30,165)"><rect width="155" height="92" rx="10" fill="#1c1916" stroke="#7fa6c9"/><text x="77" y="22" text-anchor="middle" fill="#a6c4e0" font-size="11" font-weight="700">Suggestibility</text><text x="77" y="44" text-anchor="middle" fill="#b8b0a2">staged scenes \u2192 people</text><text x="77" y="58" text-anchor="middle" fill="#b8b0a2">report things that were</text><text x="77" y="72" text-anchor="middle" fill="#b8b0a2">NOT there; kids worse</text></g>
+    <g transform="translate(195,165)"><rect width="155" height="92" rx="10" fill="#1c1916" stroke="#7fa6c9"/><text x="77" y="22" text-anchor="middle" fill="#a6c4e0" font-size="11" font-weight="700">False memory</text><text x="77" y="44" text-anchor="middle" fill="#b8b0a2">"all our prejudices</text><text x="77" y="58" text-anchor="middle" fill="#b8b0a2">work as suggestions"</text><text x="77" y="72" text-anchor="middle" fill="#b8b0a2">prejudice warps recall</text></g>
+    <g transform="translate(360,165)"><rect width="125" height="92" rx="10" fill="#1c1916" stroke="#7fa6c9"/><text x="62" y="22" text-anchor="middle" fill="#a6c4e0" font-size="11" font-weight="700">False</text><text x="62" y="37" text-anchor="middle" fill="#a6c4e0" font-size="11" font-weight="700">confessions</text><text x="62" y="58" text-anchor="middle" fill="#b8b0a2">under pressure people</text><text x="62" y="72" text-anchor="middle" fill="#b8b0a2">"admit" untrue crimes</text></g>
+    <g transform="translate(495,165)"><rect width="135" height="92" rx="10" fill="#1c1916" stroke="#7fa6c9"/><text x="67" y="22" text-anchor="middle" fill="#a6c4e0" font-size="11" font-weight="700">Lie detection</text><text x="67" y="44" text-anchor="middle" fill="#b8b0a2">word-association:</text><text x="67" y="58" text-anchor="middle" fill="#b8b0a2">"guilty" words \u2192 longer</text><text x="67" y="72" text-anchor="middle" fill="#b8b0a2">reaction times</text></g>
+  </g>
+  <g transform="translate(60,275)"><rect width="540" height="70" rx="11" fill="#16130f" stroke="#9c8049"/><text x="20" y="26" fill="#e3c891" font-size="12" font-weight="700">3 forensic principles still true today</text><text x="20" y="46" fill="#b8b0a2" font-size="10.3">1) Get testimony ASAP (forgetting grows). 2) Don\u2019t ask leading questions (they implant memories).</text><text x="20" y="62" fill="#b8b0a2" font-size="10.3">3) A witness can sincerely swear to something true to them \u2014 yet false.</text></g>
+  <g transform="translate(60,360)"><rect width="540" height="64" rx="11" fill="#221c13" stroke="#c9a96e"/><text x="270" y="24" text-anchor="middle" fill="#e3c891" font-size="12" font-weight="700">Defines APPLIED psychology by INTENT</text><text x="270" y="44" text-anchor="middle" fill="#b8b0a2" font-size="10.3">applied research aims to solve a practical problem \u2014 "as engineering relates to physics".</text><text x="270" y="58" text-anchor="middle" fill="#8a8073" font-size="9.5">also worked in psychotherapy & industrial psychology</text></g>
+  <rect x="60" y="438" width="540" height="64" rx="10" fill="#2c1d1a" stroke="#c77b6b"/>
+  <text x="330" y="462" text-anchor="middle" fill="#e2a89b" font-size="11.5" font-weight="700">Fall from favour</text>
+  <text x="330" y="481" text-anchor="middle" fill="#b8b0a2" font-size="10.3">His vain "Herr Doktor Professor" style + defence of Germany before WWI made him a figure of ridicule;</text>
+  <text x="330" y="496" text-anchor="middle" fill="#b8b0a2" font-size="10.3">mocked as "Dr Monsterbug" / "Baron Munchausen"; rarely cited after his death.</text>
+  <rect x="60" y="514" width="540" height="32" rx="8" fill="#15120f" stroke="#3a3025"/>
+  <text x="330" y="535" text-anchor="middle" fill="#c9a96e" font-size="12">Implications for modern research on false memory and eyewitness testimony.</text>
+ </svg>`,
+ points:[
+  ['1','<b>Father of applied psychology.</b> A German critic of Wundt\u2019s "pure" science, invited by William James to Harvard; promoted psychology that solves real problems.'],
+  ['2','<b>On the Witness Stand (1908).</b> His bestseller founded <b>forensic psychology</b> by showing eyewitnesses are unreliable.'],
+  ['3','<b>What he demonstrated.</b> Suggestibility (people report things not present, children worse), false memory ("prejudices work as suggestions"), false confessions under pressure, and lie-detection via reaction time to "guilty" words.'],
+  ['4','<b>Three lasting principles.</b> Take testimony early; never use leading questions; a witness can sincerely believe a false memory.'],
+  ['5','<b>Defines "applied" by intent</b> (engineering : physics). But his vain style and pro-German WWI stance made him unpopular \u2014 rarely cited after death.']
+ ],
+ hook:'M\u00fcnsterberg put the witness on trial: memory lies, even when the witness is honest.',
+ exam:'<b>Anchor:</b> M\u00fcnsterberg = forensic psychology + "applied = intent to solve a problem".'
+},
+{
+ id:'witmer', sec:'Applied Psychology', tag:'Lightner Witmer',
+ title:'Lightner <em>Witmer</em> & clinical psychology',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="Witmer clinical psychology">
+  <defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#c9a96e"/></marker></defs>
+  <text x="330" y="32" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="22">The world\u2019s first psychology clinic</text>
+  <text x="330" y="53" text-anchor="middle" fill="#8a8073" font-size="12">Trained under Wundt \u2192 University of Pennsylvania \u2192 coined "clinical psychology".</text>
+  <g font-size="9.6">
+    <g transform="translate(40,80)"><rect width="130" height="64" rx="10" fill="#1c1916" stroke="#3a3025"/><text x="65" y="24" text-anchor="middle" fill="#c9a96e" font-size="10.5" font-weight="700">1894</text><text x="65" y="42" text-anchor="middle" fill="#b8b0a2">teacher brings a boy</text><text x="65" y="55" text-anchor="middle" fill="#b8b0a2">who can\u2019t spell</text></g>
+    <line x1="170" y1="112" x2="200" y2="112" stroke="#c9a96e" stroke-width="1.5" marker-end="url(#arw)"/>
+    <g transform="translate(202,80)"><rect width="130" height="64" rx="10" fill="#221c13" stroke="#e3c891"/><text x="65" y="24" text-anchor="middle" fill="#e3c891" font-size="10.5" font-weight="700">1896</text><text x="65" y="42" text-anchor="middle" fill="#b8b0a2">opens 1st psychology</text><text x="65" y="55" text-anchor="middle" fill="#b8b0a2">CLINIC; coins the term</text></g>
+    <line x1="332" y1="112" x2="362" y2="112" stroke="#c9a96e" stroke-width="1.5" marker-end="url(#arw)"/>
+    <g transform="translate(364,80)"><rect width="130" height="64" rx="10" fill="#1c1916" stroke="#3a3025"/><text x="65" y="24" text-anchor="middle" fill="#c9a96e" font-size="10.5" font-weight="700">1896</text><text x="65" y="42" text-anchor="middle" fill="#b8b0a2">"Practical work in</text><text x="65" y="55" text-anchor="middle" fill="#b8b0a2">psychology" article</text></g>
+    <line x1="494" y1="112" x2="524" y2="112" stroke="#c9a96e" stroke-width="1.5" marker-end="url(#arw)"/>
+    <g transform="translate(522,80)"><rect width="120" height="64" rx="10" fill="#1c1916" stroke="#3a3025"/><text x="60" y="24" text-anchor="middle" fill="#c9a96e" font-size="10.5" font-weight="700">1908</text><text x="60" y="42" text-anchor="middle" fill="#b8b0a2">residential school</text><text x="60" y="55" text-anchor="middle" fill="#b8b0a2">for children</text></g>
+  </g>
+  <text x="330" y="172" text-anchor="middle" fill="#8a8073" font-size="9.5">(the spelling boy = what we\u2019d now call dyslexia)</text>
+  <g transform="translate(40,190)"><rect width="285" height="150" rx="12" fill="#16130f" stroke="#6fae73"/><text x="142" y="28" text-anchor="middle" fill="#9fd6a2" font-size="12.5" font-weight="700">Witmer\u2019s approach</text><text x="20" y="54" fill="#b8b0a2" font-size="10.3">\u2022 emphasis on MEASUREMENT (physical,</text><text x="20" y="70" fill="#b8b0a2" font-size="10.3">  neurological & mental traits)</text><text x="20" y="92" fill="#b8b0a2" font-size="10.3">\u2022 first heredity, later concluded the</text><text x="20" y="108" fill="#b8b0a2" font-size="10.3">  ENVIRONMENT matters more</text><text x="20" y="130" fill="#b8b0a2" font-size="10.3">\u2022 always an educational focus</text></g>
+  <g transform="translate(335,190)"><rect width="285" height="150" rx="12" fill="#16130f" stroke="#9c8049"/><text x="142" y="28" text-anchor="middle" fill="#e3c891" font-size="12.5" font-weight="700">Why it mattered</text><text x="20" y="54" fill="#b8b0a2" font-size="10.3">\u2022 clinic RUN by a PSYCHOLOGIST, not</text><text x="20" y="70" fill="#b8b0a2" font-size="10.3">  a physician \u2014 a new profession</text><text x="20" y="92" fill="#b8b0a2" font-size="10.3">\u2022 psychologists work alongside</text><text x="20" y="108" fill="#b8b0a2" font-size="10.3">  psychiatrists (measurement, not cure)</text><text x="20" y="130" fill="#b8b0a2" font-size="10.3">\u2022 NOT influenced by Freud</text></g>
+  <g transform="translate(40,356)"><rect width="580" height="56" rx="11" fill="#221c13" stroke="#c9a96e"/><text x="290" y="24" text-anchor="middle" fill="#e3c891" font-size="12" font-weight="700">Environmentalism brought inside SCIENCE</text><text x="290" y="44" text-anchor="middle" fill="#b8b0a2" font-size="10.3">vs older "moral treatment" (Tuke, Dix): mental illness = poor environment, fixable by a better one.</text></g>
+  <g transform="translate(40,424)"><rect width="580" height="50" rx="10" fill="#15120f" stroke="#3a3025"/><text x="290" y="22" text-anchor="middle" fill="#8a8073" font-size="10.3">Background: 1815 enquiry exposed abuse of the mentally ill (e.g. Bethlem/"Bedlam");</text><text x="290" y="38" text-anchor="middle" fill="#8a8073" font-size="10.3">measurement gave the first scientific analysis of mental illness, led by psychologists.</text></g>
+  <rect x="40" y="486" width="580" height="32" rx="8" fill="#15120f" stroke="#3a3025"/>
+  <text x="330" y="507" text-anchor="middle" fill="#c9a96e" font-size="12">M\u00fcnsterberg = courtroom \u00b7 Witmer = clinic. Both made psychology a helping profession.</text>
+ </svg>`,
+ points:[
+  ['1','<b>First clinic, 1896.</b> Trained under Wundt, Witmer opened the world\u2019s first psychology clinic at Penn and <b>coined "clinical psychology"</b>.'],
+  ['2','<b>It started with a spelling case.</b> A teacher brought a boy who couldn\u2019t spell (today: dyslexia); Witmer tried to help him, then built a profession around such cases.'],
+  ['3','<b>Measurement-first.</b> He stressed measuring physical, neurological and mental traits; first favoured heredity, later concluded the <b>environment</b> matters more.'],
+  ['4','<b>A new profession.</b> The clinic was run by a <b>psychologist</b> (not a physician); psychologists began working alongside psychiatrists. He was <b>not</b> influenced by Freud.'],
+  ['5','<b>Bigger picture.</b> He brought the environmentalist view (vs older "moral treatment") inside science \u2014 the first scientific, measurement-based analysis of mental illness.']
+ ],
+ hook:'Witmer opened the first CLINIC \u2014 and turned a boy who couldn\u2019t spell into a whole profession.',
+ exam:'<b>Anchor:</b> Witmer = clinical psychology + first psychology clinic (1896) + measurement & environment.'
+},
+{
+ id:'pure-applied', sec:'American vs European Psychology', tag:'Pure vs Applied',
+ title:'Pure Science vs <em>Applied Psychology</em>',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="Pure versus applied">
+  <text x="330" y="32" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="22">Why "pure" outranked "applied" \u2014 a class story</text>
+  <!-- balance scale -->
+  <g transform="translate(330,70)">
+    <line x1="0" y1="0" x2="0" y2="34" stroke="#9c8049" stroke-width="3"/>
+    <line x1="-150" y1="6" x2="150" y2="6" stroke="#9c8049" stroke-width="3"/>
+    <circle cx="0" cy="2" r="6" fill="#c9a96e"/>
+    <line x1="-150" y1="6" x2="-150" y2="40" stroke="#5c5043" stroke-width="1.4"/>
+    <line x1="150" y1="6" x2="150" y2="40" stroke="#5c5043" stroke-width="1.4"/>
+    <g transform="translate(-150,58)"><rect x="-72" y="0" width="144" height="40" rx="9" fill="#16130f" stroke="#e3c891"/><text x="0" y="18" text-anchor="middle" fill="#e3c891" font-size="12" font-weight="700">PURE \u00b7 EUROPE</text><text x="0" y="33" text-anchor="middle" fill="#b8b0a2" font-size="9">"noble", high status</text></g>
+    <g transform="translate(150,58)"><rect x="-72" y="0" width="144" height="40" rx="9" fill="#0f1411" stroke="#6fae73"/><text x="0" y="18" text-anchor="middle" fill="#9fd6a2" font-size="12" font-weight="700">APPLIED \u00b7 USA</text><text x="0" y="33" text-anchor="middle" fill="#b8b0a2" font-size="9">"dirty", lower status (then)</text></g>
+  </g>
+  <g transform="translate(40,190)"><rect width="280" height="120" rx="12" fill="#16130f" stroke="#9c8049"/><text x="140" y="26" text-anchor="middle" fill="#e3c891" font-size="12.5" font-weight="700">EUROPE: pure = noble</text><text x="18" y="48" fill="#b8b0a2" font-size="10.3">\u2022 hereditary gentry did "non-applied"</text><text x="18" y="66" fill="#b8b0a2" font-size="10.3">  intellectual leisure; work = low-class</text><text x="18" y="86" fill="#b8b0a2" font-size="10.3">\u2022 Wundt made psychology PURE so it</text><text x="18" y="102" fill="#b8b0a2" font-size="10.3">  fit the high-status UNIVERSITY</text></g>
+  <g transform="translate(340,190)"><rect width="280" height="120" rx="12" fill="#0f1411" stroke="#6fae73"/><text x="140" y="26" text-anchor="middle" fill="#9fd6a2" font-size="12.5" font-weight="700">AMERICA: applied = success</text><text x="18" y="48" fill="#b8b0a2" font-size="10.3">\u2022 wealth came from PRACTICAL success</text><text x="18" y="66" fill="#b8b0a2" font-size="10.3">\u2022 "solving problems" earned status</text><text x="18" y="86" fill="#b8b0a2" font-size="10.3">\u2022 so applied psychology FLOURISHED</text><text x="18" y="102" fill="#b8b0a2" font-size="10.3">  (James, M\u00fcnsterberg, Witmer, Scott)</text></g>
+  <g transform="translate(40,326)"><rect width="580" height="74" rx="12" fill="#221c13" stroke="#c9a96e"/><text x="290" y="24" text-anchor="middle" fill="#e3c891" font-size="12.5" font-weight="700">Three "aims" of research (M\u00fcnsterberg: intent decides)</text><text x="60" y="50" fill="#c9a96e" font-size="10.8" font-weight="700">PURE</text><text x="60" y="64" fill="#b8b0a2" font-size="9.5">intrinsic knowledge</text><text x="290" y="50" text-anchor="middle" fill="#c9a96e" font-size="10.8" font-weight="700">APPLIED</text><text x="290" y="64" text-anchor="middle" fill="#b8b0a2" font-size="9.5">solve a problem</text><text x="540" y="50" text-anchor="end" fill="#c9a96e" font-size="10.8" font-weight="700">TRANSLATIONAL</text><text x="540" y="64" text-anchor="end" fill="#b8b0a2" font-size="9.5">turn theory into use</text></g>
+  <g transform="translate(40,414)"><rect width="580" height="60" rx="11" fill="#16130f" stroke="#3a3025"/><text x="290" y="24" text-anchor="middle" fill="#c9a96e" font-size="11.5" font-weight="700">Attitudes have flipped</text><text x="290" y="44" text-anchor="middle" fill="#b8b0a2" font-size="10.3">UK funding now rewards IMPACT (REF: reach \u00d7 significance) \u2014 applied research gained status.</text></g>
+  <rect x="40" y="486" width="580" height="34" rx="8" fill="#15120f" stroke="#3a3025"/>
+  <text x="330" y="507" text-anchor="middle" fill="#8a8073" font-size="11">Even Wundt\u2019s "pure" lab found applications (reaction time helped astronomers).</text>
+ </svg>`,
+ points:[
+  ['1','<b>It\u2019s about class, not logic.</b> In Europe the hereditary gentry did "non-applied" intellectual leisure; manual/applied work was seen as low-class \u2014 so "pure" science felt noble.'],
+  ['2','<b>Wundt\u2019s strategy.</b> He insisted psychology be a <b>pure</b> science so it would fit high-status university life, not lower-status technical colleges.'],
+  ['3','<b>America was different.</b> Wealth came from practical success, so solving problems earned status \u2014 applied psychology flourished (James, M\u00fcnsterberg, Witmer, Scott).'],
+  ['4','<b>Three aims (M\u00fcnsterberg).</b> Pure = intrinsic knowledge; Applied = solve a problem; <b>Translational</b> = turn pure theory into real use. Intent defines the type.'],
+  ['5','<b>The flip.</b> Attitudes reversed: UK funding now rewards <b>impact</b> (REF = reach \u00d7 significance), giving applied research the status it once lacked.']
+ ],
+ hook:'Pure felt "noble" only because gentry didn\u2019t work \u2014 America made problem-solving prestigious.',
+ exam:'<b>Remember:</b> pure/applied is a status judgement. Aims = Pure \u00b7 Applied \u00b7 Translational.'
+},
+{
+ id:'struct-funct', sec:'American vs European Psychology', tag:'Structuralism vs Functionalism',
+ title:'Structuralism vs <em>Functionalism</em>',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="Structuralism versus functionalism">
+  <text x="330" y="32" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="22">Two schools, two questions about the mind</text>
+  <g transform="translate(40,56)">
+    <rect width="270" height="438" rx="14" fill="#16130f" stroke="#9c8049" stroke-width="1.6"/>
+    <text x="135" y="34" text-anchor="middle" fill="#e3c891" class="svg-title" font-size="20">STRUCTURALISM</text>
+    <text x="135" y="54" text-anchor="middle" fill="#8a8073" font-size="10.5">Wundt \u00b7 Titchener (Europe)</text>
+    <line x1="20" y1="66" x2="250" y2="66" stroke="#2a2622"/>
+    <g font-size="11.5" fill="#ece6db">
+      <text x="22" y="96">Q: what is the mind MADE OF?</text>
+      <text x="22" y="126">\u2022 break consciousness into elements</text>
+      <text x="22" y="152">\u2022 PURE science (for its own sake)</text>
+      <text x="22" y="178">\u2022 method: trained introspection</text>
+      <text x="22" y="204">\u2022 "brick wall" of sensations</text>
+    </g>
+    <g transform="translate(35,224)">
+      ${[0,1,2].map(r=>[0,1,2,3].map(c=>`<rect x="${c*52+(r%2?26:0)}" y="${r*22}" width="48" height="18" rx="2" fill="none" stroke="#9c8049" stroke-width="1.2"/>`).join('')).join('')}
+      <text x="100" y="92" text-anchor="middle" fill="#8a8073" font-size="9.5">consciousness = separate bricks</text>
+    </g>
+  </g>
+  <g transform="translate(330,265)"><circle r="26" fill="#221c13" stroke="#c9a96e" stroke-width="2"/><text y="6" text-anchor="middle" fill="#e3c891" font-size="16" font-weight="700">vs</text></g>
+  <g transform="translate(350,56)">
+    <rect width="270" height="438" rx="14" fill="#0f1411" stroke="#6fae73" stroke-width="1.6"/>
+    <text x="135" y="34" text-anchor="middle" fill="#9fd6a2" class="svg-title" font-size="20">FUNCTIONALISM</text>
+    <text x="135" y="54" text-anchor="middle" fill="#8a8073" font-size="10.5">James \u00b7 Dewey \u00b7 Angell (America)</text>
+    <line x1="20" y1="66" x2="250" y2="66" stroke="#243024"/>
+    <g font-size="11.5" fill="#ece6db">
+      <text x="22" y="96">Q: what is the mind FOR?</text>
+      <text x="22" y="126">\u2022 study the mind in USE</text>
+      <text x="22" y="152">\u2022 APPLIED (controls behaviour)</text>
+      <text x="22" y="178">\u2022 a wider range of methods</text>
+      <text x="22" y="204">\u2022 "stream" of consciousness</text>
+    </g>
+    <g transform="translate(20,250)">
+      <path d="M10,30 C70,5 130,55 190,25 C215,14 235,22 244,28" fill="none" stroke="#6fae73" stroke-width="5" stroke-linecap="round"/>
+      <text x="125" y="70" text-anchor="middle" fill="#8a8073" font-size="9.5">consciousness = continuous stream</text>
+    </g>
+  </g>
+  <rect x="40" y="504" width="580" height="34" rx="8" fill="#15120f" stroke="#3a3025"/>
+  <text x="330" y="525" text-anchor="middle" fill="#c9a96e" font-size="11.5">Both still used INTROSPECTION \u2014 just for different reasons. (Its failure comes next.)</text>
+ </svg>`,
+ points:[
+  ['1','<b>Structuralism.</b> Wundt & Titchener asked what the mind is <b>made of</b>, breaking consciousness into elements via trained introspection \u2014 psychology as pure science.'],
+  ['2','<b>Functionalism.</b> James, Dewey & Angell asked what the mind is <b>for</b> \u2014 how it controls behaviour and solves problems \u2014 psychology as applied science.'],
+  ['3','<b>Brick wall vs stream.</b> Structuralism treats consciousness as separate "bricks"; functionalism as a continuous flowing "stream".'],
+  ['4','<b>Method.</b> Both still relied on <b>introspection</b> \u2014 the key shared assumption \u2014 but used it for different purposes.'],
+  ['5','<b>Exam angle.</b> Map them onto pure/applied & Europe/America: Structuralism = pure/Europe; Functionalism = applied/America.']
+ ],
+ hook:'Stru-CT-uralism = stru-ct-ure (parts) \u00b7 Function = function (use). Both peer inward by introspection.',
+ exam:'<b>Trap:</b> the difference isn\u2019t method (both introspect) \u2014 it\u2019s the QUESTION: structure vs purpose.'
+},
+{
+ id:'introspection', sec:'Introspection', tag:'Failures of Introspection',
+ title:'The <em>failures</em> of introspection',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="Failure of introspection">
+  <text x="330" y="32" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="22">Two fatal problems killed introspection</text>
+  <text x="330" y="53" text-anchor="middle" fill="#8a8073" font-size="12">W\u00fcrzburg school (K\u00fclpe) tried to introspect higher thought \u2014 and exposed the cracks.</text>
+  <g transform="translate(35,72)">
+    <rect width="590" height="180" rx="13" fill="#16130f" stroke="#c77b6b" stroke-width="1.5"/>
+    <text x="20" y="28" fill="#e2a89b" font-size="13" font-weight="700">PROBLEM 1 \u00b7 It can\u2019t explain some thought/behaviour</text>
+    <g transform="translate(20,44)">
+      <g><rect width="180" height="118" rx="9" fill="#1c1916" stroke="#3a3025"/><text x="90" y="22" text-anchor="middle" fill="#c9a96e" font-size="11" font-weight="700">Marbe (weights)</text><text x="90" y="46" text-anchor="middle" fill="#b8b0a2" font-size="9.5">lift 2 weights, judge heavier</text><text x="90" y="64" text-anchor="middle" fill="#b8b0a2" font-size="9.5">\u2192 people "just did it";</text><text x="90" y="80" text-anchor="middle" fill="#b8b0a2" font-size="9.5">couldn\u2019t introspect HOW</text><text x="90" y="102" text-anchor="middle" fill="#e2a89b" font-size="9.5">judgement is inaccessible</text></g>
+      <g transform="translate(190,0)"><rect width="180" height="118" rx="9" fill="#1c1916" stroke="#3a3025"/><text x="90" y="22" text-anchor="middle" fill="#c9a96e" font-size="11" font-weight="700">Watt (naming)</text><text x="90" y="46" text-anchor="middle" fill="#b8b0a2" font-size="9.5">name an object \u2192</text><text x="90" y="64" text-anchor="middle" fill="#b8b0a2" font-size="9.5">name "just appears"</text><text x="90" y="80" text-anchor="middle" fill="#b8b0a2" font-size="9.5">in consciousness</text><text x="90" y="102" text-anchor="middle" fill="#e2a89b" font-size="9.5">no conscious steps</text></g>
+      <g transform="translate(380,0)"><rect width="170" height="118" rx="9" fill="#1c1916" stroke="#3a3025"/><text x="85" y="22" text-anchor="middle" fill="#c9a96e" font-size="11" font-weight="700">Ach (the "will")</text><text x="85" y="46" text-anchor="middle" fill="#b8b0a2" font-size="9.5">determining tendency:</text><text x="85" y="64" text-anchor="middle" fill="#b8b0a2" font-size="9.5">goal-directed acts with</text><text x="85" y="80" text-anchor="middle" fill="#b8b0a2" font-size="9.5">no conscious intention</text><text x="85" y="102" text-anchor="middle" fill="#e2a89b" font-size="9.5">(e.g. drive home by mistake)</text></g>
+    </g>
+  </g>
+  <g transform="translate(35,266)">
+    <rect width="590" height="160" rx="13" fill="#16130f" stroke="#c77b6b" stroke-width="1.5"/>
+    <text x="20" y="28" fill="#e2a89b" font-size="13" font-weight="700">PROBLEM 2 \u00b7 It isn\u2019t replicable \u2014 labs disagreed</text>
+    <text x="20" y="48" fill="#b8b0a2" font-size="11">The "imageless thought" controversy:</text>
+    <g transform="translate(40,64)"><rect width="220" height="74" rx="9" fill="#1c1916" stroke="#6fae73"/><text x="110" y="24" text-anchor="middle" fill="#9fd6a2" font-size="11" font-weight="700">W\u00fcrzburg / Woodworth</text><text x="110" y="44" text-anchor="middle" fill="#b8b0a2" font-size="9.5">"thought CAN be imageless"</text><text x="110" y="60" text-anchor="middle" fill="#b8b0a2" font-size="9.5">found thought w/o images</text></g>
+    <text x="330" y="105" text-anchor="middle" fill="#c77b6b" font-size="22" font-weight="700">\u2260</text>
+    <g transform="translate(330,64)"><rect width="240" height="74" rx="9" fill="#1c1916" stroke="#9c8049"/><text x="120" y="24" text-anchor="middle" fill="#e3c891" font-size="11" font-weight="700">Wundt / Titchener</text><text x="120" y="44" text-anchor="middle" fill="#b8b0a2" font-size="9.5">"images ALWAYS accompany thought"</text><text x="120" y="60" text-anchor="middle" fill="#b8b0a2" font-size="9.5">never resolved \u2192 not scientific</text></g>
+  </g>
+  <rect x="35" y="440" width="590" height="100" rx="12" fill="#221c13" stroke="#c9a96e"/>
+  <text x="330" y="466" text-anchor="middle" fill="#e3c891" font-size="13" font-weight="700">Same method \u2192 different results = fails the test of a science (replicability).</text>
+  <text x="330" y="492" text-anchor="middle" fill="#b8b0a2" font-size="11">So Watson\u2019s solution was brutally simple: stop using introspection altogether.</text>
+  <text x="330" y="516" text-anchor="middle" fill="#c9a96e" font-size="11">Modern echo: Kahneman \u2014 "the reasons we report aren\u2019t always the real causes of our behaviour."</text>
+  <text x="330" y="533" text-anchor="middle" fill="#8a8073" font-size="10">This rejection was based on EVIDENCE, not prejudice.</text>
+ </svg>`,
+ points:[
+  ['1','<b>Problem 1 \u2014 can\u2019t explain it.</b> The W\u00fcrzburg school found higher thought inaccessible: <b>Marbe</b> (weight judgements "just happen"), <b>Watt</b> (names appear from nowhere), <b>Ach</b> (determining tendency \u2014 goal-directed acts with no conscious intent).'],
+  ['2','<b>Problem 2 \u2014 not replicable.</b> The "imageless thought" controversy: W\u00fcrzburg/Woodworth said thought can be imageless; Wundt/Titchener said images always accompany thought. Never resolved.'],
+  ['3','<b>Why that\u2019s fatal.</b> A science needs replicable findings. If the same method gives different results in different labs, it isn\u2019t scientific.'],
+  ['4','<b>Watson\u2019s response.</b> Don\u2019t fix introspection \u2014 abandon it. This rejection was based on <b>evidence</b>, not mere dislike.'],
+  ['5','<b>Modern echo.</b> Kahneman: the reasons we give for our actions are not necessarily the reasons that caused them.']
+ ],
+ hook:'Two killers: introspection EXPLAINS too little and REPLICATES not at all.',
+ exam:'<b>Names to bank:</b> Marbe (weights) \u00b7 Watt (naming) \u00b7 Ach (determining tendency) \u00b7 imageless-thought (replication failure).'
+},
+{
+ id:'thorndike', sec:'Precursor to Behaviourism', tag:'Edward Thorndike',
+ title:'Edward Thorndike: <em>precursor to behaviourism</em>',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="Thorndike puzzle box">
+  <text x="330" y="32" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="22">Learning is gradual \u2014 stamped in by consequences</text>
+  <text x="330" y="53" text-anchor="middle" fill="#8a8073" font-size="12">A hungry cat in a puzzle box; food outside. Time to escape is recorded over trials.</text>
+  <g transform="translate(70,80)">
+    <rect width="150" height="120" rx="6" fill="#1c1916" stroke="#c9a96e" stroke-width="2"/>
+    <line x1="0" y1="0" x2="150" y2="120" stroke="#3a3025"/><line x1="150" y1="0" x2="0" y2="120" stroke="#3a3025"/>
+    <line x1="120" y1="70" x2="145" y2="55" stroke="#e3c891" stroke-width="3"/>
+    <ellipse cx="65" cy="80" rx="30" ry="20" fill="#221e19" stroke="#b8b0a2"/>
+    <circle cx="40" cy="68" r="8" fill="#221e19" stroke="#b8b0a2"/>
+    <path d="M34,61 l-3,-7 l7,3 M46,61 l3,-7 l-7,3" stroke="#b8b0a2" fill="none"/>
+    <text x="75" y="138" text-anchor="middle" fill="#8a8073" font-size="10">puzzle box (press lever = open)</text>
+    <text x="190" y="60" fill="#6fae73" font-size="11">food \u2192</text>
+  </g>
+  <g transform="translate(290,80)">
+    <line x1="40" y1="0" x2="40" y2="130" stroke="#3a3025" stroke-width="1.4"/>
+    <line x1="40" y1="130" x2="320" y2="130" stroke="#3a3025" stroke-width="1.4"/>
+    <text x="10" y="65" fill="#8a8073" font-size="9.5" transform="rotate(-90 10,65)">time to escape</text>
+    <text x="180" y="148" text-anchor="middle" fill="#8a8073" font-size="9.5">trials \u2192</text>
+    <path d="M48,12 C90,18 110,90 170,108 C230,122 280,124 314,126" fill="none" stroke="#6fae73" stroke-width="3"/>
+    <text x="200" y="60" fill="#9fd6a2" font-size="10">gradual decline = trial-and-error learning</text>
+  </g>
+  <g transform="translate(35,235)"><rect width="290" height="120" rx="12" fill="#16130f" stroke="#e3c891" stroke-width="1.6"/><text x="145" y="26" text-anchor="middle" fill="#e3c891" font-size="13" font-weight="700">Law of EFFECT</text><text x="20" y="50" fill="#b8b0a2" font-size="10.5">responses followed by SATISFACTION</text><text x="20" y="68" fill="#b8b0a2" font-size="10.5">\u2192 "stamped in" (more likely to recur)</text><text x="20" y="86" fill="#b8b0a2" font-size="10.5">responses followed by DISCOMFORT</text><text x="20" y="104" fill="#b8b0a2" font-size="10.5">\u2192 "stamped out"</text></g>
+  <g transform="translate(335,235)"><rect width="290" height="120" rx="12" fill="#16130f" stroke="#9c8049" stroke-width="1.6"/><text x="145" y="26" text-anchor="middle" fill="#c9a96e" font-size="13" font-weight="700">Law of EXERCISE</text><text x="20" y="50" fill="#b8b0a2" font-size="10.5">the more a response is REPEATED in</text><text x="20" y="68" fill="#b8b0a2" font-size="10.5">a situation, the stronger the bond</text><text x="20" y="92" fill="#8a8073" font-size="10">(basically James\u2019 idea of habit)</text></g>
+  <g transform="translate(35,368)"><rect width="590" height="92" rx="12" fill="#2c1d1a" stroke="#c77b6b"/><text x="20" y="26" fill="#e2a89b" font-size="12" font-weight="700">Problems with the "laws"</text><text x="20" y="46" fill="#b8b0a2" font-size="10.5">\u2022 "Satisfaction" is CIRCULAR \u2014 defined by its own effect (an act is satisfying because it recurs).</text><text x="20" y="64" fill="#b8b0a2" font-size="10.5">\u2022 Not always true: spontaneous alternation \u2014 a rat reinforced for turning right will sometimes turn left.</text><text x="20" y="82" fill="#b8b0a2" font-size="10.5">  (explained by "reactive inhibition" \u2014 why you get bored revising for too long!)</text></g>
+  <rect x="35" y="472" width="590" height="68" rx="11" fill="#15120f" stroke="#3a3025"/>
+  <text x="330" y="497" text-anchor="middle" fill="#c9a96e" font-size="12">Thorndike = bridge from functionalism to behaviourism: objective animal study, S\u2013R bonds.</text>
+  <text x="330" y="520" text-anchor="middle" fill="#b8b0a2" font-size="10.5">His Law of Effect feeds directly into Skinner\u2019s operant conditioning.</text>
+ </svg>`,
+ points:[
+  ['1','<b>The puzzle box.</b> A hungry cat learns to escape to reach food; escape time <b>gradually</b> falls over trials = trial-and-error learning, not sudden insight.'],
+  ['2','<b>Law of Effect.</b> Responses followed by satisfaction are "stamped in" (recur more); those followed by discomfort are "stamped out".'],
+  ['3','<b>Law of Exercise.</b> The more a response is repeated in a situation, the stronger the S\u2013R bond (essentially James\u2019 habit).'],
+  ['4','<b>Problems.</b> "Satisfaction" is circular (defined by its own effect); and the laws fail cases like spontaneous alternation (reactive inhibition).'],
+  ['5','<b>Why he matters.</b> Thorndike is the <b>precursor to behaviourism</b> \u2014 objective animal experiments + S\u2013R bonds \u2014 feeding straight into Skinner\u2019s Law of Effect \u2192 operant conditioning.']
+ ],
+ hook:'Cat in a box: success gets STAMPED IN, failure STAMPED OUT \u2014 learning by consequences.',
+ exam:'<b>Trap:</b> Law of Effect\u2019s flaw = circular "satisfaction". Thorndike studied cats (puzzle box), not rats.'
+},
+{
+ id:'watson', sec:'Behaviourism', tag:'Watson \u00b7 Methodological',
+ title:'Watson & <em>methodological</em> behaviourism',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="Watson Little Albert">
+  <defs><marker id="ar11" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#c9a96e"/></marker></defs>
+  <text x="330" y="32" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="22">No mind, no introspection \u2014 just stimulus &amp; response</text>
+  <text x="330" y="53" text-anchor="middle" fill="#8a8073" font-size="12">"Psychology as the Behaviorist Views It" (1913): the goal is PREDICTION &amp; CONTROL of behaviour.</text>
+  <text x="40" y="84" fill="#c9a96e" font-size="13" font-weight="700">Little Albert (Watson &amp; Rayner, 1920) \u2014 classical conditioning of fear</text>
+  <g font-size="10" transform="translate(0,96)">
+    <g transform="translate(40,0)"><text x="0" y="0" fill="#8a8073" font-size="10.5" font-weight="700">BEFORE</text><rect x="0" y="10" width="110" height="40" rx="7" fill="#1c1916" stroke="#3a3025"/><text x="55" y="28" text-anchor="middle" fill="#ece6db">white rat (NS)</text><text x="55" y="42" text-anchor="middle" fill="#8a8073" font-size="9">no fear</text><rect x="0" y="60" width="110" height="40" rx="7" fill="#1c1916" stroke="#c77b6b"/><text x="55" y="78" text-anchor="middle" fill="#e2a89b">loud bang (UCS)</text><text x="55" y="92" text-anchor="middle" fill="#8a8073" font-size="9">\u2192 fear (UCR)</text></g>
+    <g transform="translate(210,0)"><text x="0" y="0" fill="#8a8073" font-size="10.5" font-weight="700">DURING (pairing)</text><rect x="0" y="10" width="150" height="90" rx="7" fill="#16130f" stroke="#c9a96e"/><text x="75" y="34" text-anchor="middle" fill="#ece6db">rat + BANG</text><text x="75" y="52" text-anchor="middle" fill="#8a8073" font-size="9">(repeated together)</text><line x1="30" y1="62" x2="120" y2="62" stroke="#c9a96e" stroke-width="1.4" marker-end="url(#ar11)"/><text x="75" y="82" text-anchor="middle" fill="#e2a89b">child startles + cries</text></g>
+    <g transform="translate(420,0)"><text x="0" y="0" fill="#8a8073" font-size="10.5" font-weight="700">AFTER</text><rect x="0" y="10" width="170" height="90" rx="7" fill="#2c1d1a" stroke="#c77b6b"/><text x="85" y="34" text-anchor="middle" fill="#ece6db">white rat ALONE (CS)</text><line x1="40" y1="46" x2="130" y2="46" stroke="#c77b6b" stroke-width="1.4" marker-end="url(#ar11)"/><text x="85" y="66" text-anchor="middle" fill="#e2a89b">FEAR (CR)</text><text x="85" y="86" text-anchor="middle" fill="#8a8073" font-size="9">generalised: rabbit, fur, Santa</text></g>
+  </g>
+  <g transform="translate(0,230)"><rect x="120" y="0" width="100" height="40" rx="8" fill="#221e19" stroke="#e3c891"/><text x="170" y="25" text-anchor="middle" fill="#e3c891" font-size="12" font-weight="700">STIMULUS</text><line x1="220" y1="20" x2="300" y2="20" stroke="#c9a96e" stroke-width="2" marker-end="url(#ar11)"/><rect x="300" y="0" width="120" height="40" rx="8" fill="#221e19" stroke="#e3c891"/><text x="360" y="25" text-anchor="middle" fill="#e3c891" font-size="12" font-weight="700">RESPONSE</text><text x="440" y="25" fill="#8a8073" font-size="10">mind = irrelevant "black box"</text></g>
+  <g transform="translate(35,295)"><rect width="290" height="120" rx="12" fill="#16130f" stroke="#9c8049"/><text x="145" y="24" text-anchor="middle" fill="#e3c891" font-size="12" font-weight="700">"Methodological"</text><text x="18" y="46" fill="#b8b0a2" font-size="10.3">reject introspection because the METHOD</text><text x="18" y="62" fill="#b8b0a2" font-size="10.3">is unreliable; use objective observation</text><text x="18" y="84" fill="#b8b0a2" font-size="10.3">No dividing line between humans &amp; animals</text><text x="18" y="104" fill="#b8b0a2" font-size="10.3">Environment &gt; heredity (extreme)</text></g>
+  <g transform="translate(335,295)"><rect width="290" height="120" rx="12" fill="#16130f" stroke="#9c8049"/><text x="145" y="24" text-anchor="middle" fill="#e3c891" font-size="12" font-weight="700">"Give me a dozen infants\u2026"</text><text x="18" y="48" fill="#b8b0a2" font-size="10.3">claimed he could train any baby into</text><text x="18" y="64" fill="#b8b0a2" font-size="10.3">any specialist \u2014 pure environmentalism</text><text x="18" y="86" fill="#b8b0a2" font-size="10.3">Applied it to advertising &amp; child-rearing</text><text x="18" y="104" fill="#b8b0a2" font-size="10.3">("don\u2019t show children love" \u2014 now rejected)</text></g>
+  <rect x="35" y="428" width="590" height="58" rx="11" fill="#15120f" stroke="#3a3025"/>
+  <text x="330" y="452" text-anchor="middle" fill="#c9a96e" font-size="12">Watson built on Pavlov (conditioning) + Thorndike (S\u2013R) and erased the mind from psychology.</text>
+  <text x="330" y="472" text-anchor="middle" fill="#8a8073" font-size="10.5">Note: the Little Albert study was weak/unethical and could not be replicated cleanly.</text>
+ </svg>`,
+ points:[
+  ['1','<b>New goal.</b> Watson (1913) redefined psychology as the <b>prediction and control of behaviour</b> \u2014 drop the mind, drop introspection.'],
+  ['2','<b>"Methodological" behaviourism.</b> The reason to reject introspection is methodological: it doesn\u2019t work. Use only objective observation.'],
+  ['3','<b>Little Albert.</b> With Rayner he conditioned fear of a white rat by pairing it with a loud bang (UCS\u2192UCR; CS\u2192CR), which generalised to furry objects \u2014 neuroses can be conditioned.'],
+  ['4','<b>Extreme environmentalism.</b> "Give me a dozen healthy infants\u2026" \u2014 claimed upbringing alone could shape any child; no dividing line between humans and animals.'],
+  ['5','<b>Legacy.</b> Built on Pavlov + Thorndike; later applied behaviourism to advertising and (harsh, now-rejected) child-rearing. The Albert study was weak and unethical.']
+ ],
+ hook:'Watson slams the lid on the mind: only Stimulus \u2192 Response counts. Albert learns to fear the rat.',
+ exam:'<b>Label the parts:</b> rat=NS\u2192CS \u00b7 bang=UCS \u00b7 fear=UCR\u2192CR. "Methodological" = rejects the METHOD of introspection.'
+},
+{
+ id:'skinner', sec:'Behaviourism', tag:'Skinner \u00b7 Radical',
+ title:'Skinner: <em>explanatory fictions</em> & contributions',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="Skinner diagram">
+  <defs><marker id="ar12" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#c9a96e"/></marker></defs>
+  <text x="330" y="30" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="21">Radical behaviourism: theoretical terms are redundant</text>
+  <text x="40" y="62" fill="#c9a96e" font-size="13" font-weight="700">\u2460 The "explanatory fiction" trap</text>
+  <g transform="translate(0,72)" font-size="10.5">
+    <rect x="40" y="0" width="90" height="34" rx="7" fill="#221e19" stroke="#3a3025"/><text x="85" y="22" text-anchor="middle" fill="#ece6db">Lion (S)</text>
+    <line x1="130" y1="17" x2="168" y2="17" stroke="#c9a96e" stroke-width="1.6" marker-end="url(#ar12)"/>
+    <rect x="170" y="0" width="110" height="34" rx="7" fill="#2c1d1a" stroke="#c77b6b"/><text x="225" y="22" text-anchor="middle" fill="#e2a89b">Fear (O)</text>
+    <line x1="280" y1="17" x2="318" y2="17" stroke="#c9a96e" stroke-width="1.6" marker-end="url(#ar12)"/>
+    <rect x="320" y="0" width="130" height="34" rx="7" fill="#221e19" stroke="#3a3025"/><text x="385" y="22" text-anchor="middle" fill="#ece6db">Run away (R)</text>
+    <text x="470" y="14" fill="#8a8073" font-size="9.5">How do we know he\u2019s</text>
+    <text x="470" y="27" fill="#8a8073" font-size="9.5">afraid? Because he runs.</text>
+    <text x="225" y="56" text-anchor="middle" fill="#c77b6b" font-size="10.5">"Fear" is INFERRED from the very behaviour it claims to explain \u2192 circular.</text>
+  </g>
+  <g transform="translate(0,168)" font-size="10.5">
+    <text x="40" y="0" fill="#b8b0a2">So Skinner strips the middle term:</text>
+    <rect x="250" y="-16" width="50" height="26" rx="6" fill="#221e19" stroke="#e3c891"/><text x="275" y="2" text-anchor="middle" fill="#e3c891" font-weight="700">S</text>
+    <line x1="300" y1="-3" x2="338" y2="-3" stroke="#c9a96e" stroke-width="1.8" marker-end="url(#ar12)"/>
+    <rect x="340" y="-16" width="50" height="26" rx="6" fill="#221e19" stroke="#e3c891"/><text x="365" y="2" text-anchor="middle" fill="#e3c891" font-weight="700">R</text>
+    <text x="405" y="2" fill="#8a8073">(reject mental AND physiological terms)</text>
+  </g>
+  <text x="40" y="222" fill="#c9a96e" font-size="13" font-weight="700">\u2461 Operant conditioning (the Skinner box)</text>
+  <g transform="translate(40,232)">
+    <rect width="150" height="110" rx="6" fill="#1c1916" stroke="#c9a96e" stroke-width="2"/>
+    <rect x="0" y="86" width="150" height="24" fill="#221e19" stroke="#3a3025"/>
+    <rect x="110" y="60" width="34" height="10" rx="2" fill="#e3c891"/><text x="127" y="55" text-anchor="middle" fill="#8a8073" font-size="8">lever</text>
+    <circle cx="30" cy="96" r="6" fill="#6fae73"/><text x="30" y="119" text-anchor="middle" fill="#8a8073" font-size="8">food tray</text>
+    <ellipse cx="60" cy="74" rx="24" ry="15" fill="#221e19" stroke="#b8b0a2"/>
+    <text x="75" y="-6" text-anchor="middle" fill="#8a8073" font-size="9">behaviour controlled by its CONSEQUENCES</text>
+  </g>
+  <g transform="translate(210,238)" font-size="10.3"><rect width="180" height="46" rx="8" fill="#0f1411" stroke="#6fae73"/><text x="14" y="20" fill="#9fd6a2" font-weight="700">+ Reinforcement</text><text x="14" y="37" fill="#b8b0a2">behaviour \u2191 (positive=gain, negative=avoid)</text><rect y="58" width="180" height="44" rx="8" fill="#16130f" stroke="#9c8049"/><text x="14" y="78" fill="#e3c891" font-weight="700">Operant \u2260 respondent</text><text x="14" y="94" fill="#b8b0a2">operant=acts on world \u00b7 respondent=Pavlov</text></g>
+  <g transform="translate(405,238)" font-size="10.3"><rect width="220" height="104" rx="8" fill="#16130f" stroke="#9c8049"/><text x="14" y="20" fill="#e3c891" font-weight="700">Avoids the fiction by</text><text x="14" y="36" fill="#b8b0a2">defining a reinforcer ONLY as</text><text x="14" y="50" fill="#b8b0a2">"whatever increases behaviour"</text><text x="14" y="70" fill="#b8b0a2">Prefers reinforcement &gt; punishment</text><text x="14" y="88" fill="#b8b0a2">to shape behaviour (encouragement)</text></g>
+  <g transform="translate(35,356)"><text x="0" y="0" fill="#c9a96e" font-size="12.5" font-weight="700">\u2462 Skinner\u2019s contributions</text>
+    <g font-size="9.8" transform="translate(0,12)">
+      <g><rect width="140" height="62" rx="8" fill="#1c1916" stroke="#3a3025"/><text x="70" y="20" text-anchor="middle" fill="#e3c891" font-size="10.5" font-weight="700">Operant theory</text><text x="70" y="38" text-anchor="middle" fill="#b8b0a2">+ Skinner box,</text><text x="70" y="50" text-anchor="middle" fill="#b8b0a2">reinforcement</text></g>
+      <g transform="translate(150,0)"><rect width="140" height="62" rx="8" fill="#1c1916" stroke="#3a3025"/><text x="70" y="20" text-anchor="middle" fill="#e3c891" font-size="10.5" font-weight="700">Philosophy</text><text x="70" y="38" text-anchor="middle" fill="#b8b0a2">Walden Two, Beyond</text><text x="70" y="50" text-anchor="middle" fill="#b8b0a2">Freedom &amp; Dignity</text></g>
+      <g transform="translate(300,0)"><rect width="140" height="62" rx="8" fill="#1c1916" stroke="#3a3025"/><text x="70" y="20" text-anchor="middle" fill="#e3c891" font-size="10.5" font-weight="700">Teaching machines</text><text x="70" y="38" text-anchor="middle" fill="#b8b0a2">individual pace +</text><text x="70" y="50" text-anchor="middle" fill="#b8b0a2">immediate feedback</text></g>
+      <g transform="translate(450,0)"><rect width="140" height="62" rx="8" fill="#1c1916" stroke="#3a3025"/><text x="70" y="20" text-anchor="middle" fill="#e3c891" font-size="10.5" font-weight="700">The "aircrib"</text><text x="70" y="38" text-anchor="middle" fill="#b8b0a2">controlled baby</text><text x="70" y="50" text-anchor="middle" fill="#b8b0a2">environment</text></g>
+    </g>
+  </g>
+  <rect x="35" y="440" width="590" height="48" rx="11" fill="#221c13" stroke="#c9a96e"/>
+  <text x="330" y="461" text-anchor="middle" fill="#e3c891" font-size="11.5" font-weight="700">Skinner\u2019s view of theorising: theoretical terms are explanatory fictions \u2014 describe, don\u2019t invent causes.</text>
+  <text x="330" y="479" text-anchor="middle" fill="#b8b0a2" font-size="10.3">"Freedom" = the feeling of acting for positive (not negative) reinforcement \u2014 but behaviour is still controlled.</text>
+ </svg>`,
+ points:[
+  ['1','<b>Explanatory fictions.</b> A term like "fear" in Lion\u2192Fear\u2192Run is <b>inferred from the very behaviour it explains</b> \u2014 circular, a fiction masquerading as a cause.'],
+  ['2','<b>Strip the middle.</b> Radical behaviourism says theoretical/organism terms are redundant: reduce S\u2192O\u2192R to just <b>S\u2192R</b>, rejecting mental AND physiological terms.'],
+  ['3','<b>Operant conditioning.</b> Using the Skinner box, behaviour is controlled by its <b>consequences</b>. A reinforcer is defined purely as whatever increases behaviour (avoiding the fiction).'],
+  ['4','<b>Operant vs respondent.</b> Operant (Skinner) = the organism acts on the world; respondent/classical (Pavlov) = reflexive. Skinner preferred reinforcement over punishment.'],
+  ['5','<b>Contributions.</b> Operant theory + Skinner box; philosophy (<i>Walden Two</i>, <i>Beyond Freedom and Dignity</i> \u2014 freedom as illusion); teaching machines; the "aircrib".']
+ ],
+ hook:'"Fear" explains nothing \u2014 it just renames the running. Skinner keeps S\u2192R and lets consequences rule.',
+ exam:'<b>Core definition:</b> explanatory fiction = a theoretical term inferred from, then used to "explain", the same behaviour.'
+},
+{
+ id:'hull', sec:'Neobehaviourism', tag:'Hull\u2019s Quantitative Theory',
+ title:'Hull\u2019s <em>quantitative theory</em> of animal behaviour',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="Hull theory">
+  <defs><marker id="arh" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#c9a96e"/></marker></defs>
+  <text x="330" y="32" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="22">Behaviour as a mathematical formula</text>
+  <text x="330" y="53" text-anchor="middle" fill="#8a8073" font-size="12">Neobehaviourism allows organism variables back \u2014 IF operationally defined.</text>
+  <g transform="translate(180,72)"><rect width="300" height="64" rx="12" fill="#221c13" stroke="#c9a96e" stroke-width="2.2"/><text x="150" y="42" text-anchor="middle" fill="#e3c891" font-size="26" font-weight="700">sEr = D \u00d7 H</text></g>
+  <text x="330" y="152" text-anchor="middle" fill="#b8b0a2" font-size="11">net reaction potential = Drive \u00d7 Habit</text>
+  <g transform="translate(40,170)">
+    <g><rect width="180" height="92" rx="10" fill="#1c1916" stroke="#7fa6c9"/><text x="90" y="24" text-anchor="middle" fill="#a6c4e0" font-size="13" font-weight="700">D = Drive</text><text x="90" y="46" text-anchor="middle" fill="#b8b0a2" font-size="9.6">e.g. hours without food</text><text x="90" y="64" text-anchor="middle" fill="#c9a96e" font-size="10">ENERGISES behaviour</text><text x="90" y="80" text-anchor="middle" fill="#8a8073" font-size="9">(how much)</text></g>
+    <text x="200" y="52" text-anchor="middle" fill="#c9a96e" font-size="22" font-weight="700">\u00d7</text>
+    <g transform="translate(220,0)"><rect width="180" height="92" rx="10" fill="#1c1916" stroke="#6fae73"/><text x="90" y="24" text-anchor="middle" fill="#9fd6a2" font-size="13" font-weight="700">H = Habit</text><text x="90" y="46" text-anchor="middle" fill="#b8b0a2" font-size="9.6">times performed before</text><text x="90" y="64" text-anchor="middle" fill="#c9a96e" font-size="10">DIRECTS behaviour</text><text x="90" y="80" text-anchor="middle" fill="#8a8073" font-size="9">(which way)</text></g>
+    <text x="410" y="52" text-anchor="middle" fill="#c9a96e" font-size="22" font-weight="700">=</text>
+    <g transform="translate(430,0)"><rect width="150" height="92" rx="10" fill="#16130f" stroke="#e3c891"/><text x="75" y="30" text-anchor="middle" fill="#e3c891" font-size="12" font-weight="700">behaviour</text><text x="75" y="50" text-anchor="middle" fill="#b8b0a2" font-size="9.6">no drive \u2192 sits still</text><text x="75" y="66" text-anchor="middle" fill="#b8b0a2" font-size="9.6">high drive \u2192 acts</text></g>
+  </g>
+  <g transform="translate(40,288)"><rect width="270" height="96" rx="11" fill="#16130f" stroke="#9c8049"/><text x="135" y="24" text-anchor="middle" fill="#e3c891" font-size="11.5" font-weight="700">Its character</text><text x="18" y="46" fill="#b8b0a2" font-size="10.2">\u2022 vars OPERATIONALLY defined</text><text x="18" y="63" fill="#b8b0a2" font-size="10.2">\u2022 learning is GRADUAL / incremental</text><text x="18" y="80" fill="#b8b0a2" font-size="10.2">\u2022 S\u2013R bonds \u00b7 ATOMISTIC (sum of acts)</text></g>
+  <g transform="translate(320,288)"><rect width="300" height="96" rx="11" fill="#2c1d1a" stroke="#c77b6b"/><text x="150" y="24" text-anchor="middle" fill="#e2a89b" font-size="11.5" font-weight="700">Why it FAILED</text><text x="18" y="46" fill="#b8b0a2" font-size="10.2">new data \u2192 add K (incentive), W (work)\u2026</text><text x="18" y="63" fill="#b8b0a2" font-size="10.2">theory grew MORE complex, not simpler</text><text x="18" y="80" fill="#b8b0a2" font-size="10.2">Lakatos: "degenerating problem shift"</text></g>
+  <g transform="translate(40,400)"><rect width="580" height="60" rx="11" fill="#15120f" stroke="#3a3025"/><text x="290" y="24" text-anchor="middle" fill="#c9a96e" font-size="11.5" font-weight="700">A good theory SIMPLIFIES; Hull\u2019s did the opposite</text><text x="290" y="44" text-anchor="middle" fill="#b8b0a2" font-size="10.2">data-led research that lags behind data \u2192 it bloats. His maths is largely forgotten today.</text></g>
+  <g transform="translate(40,470)"><rect width="580" height="50" rx="10" fill="#16130f" stroke="#3a3025"/><text x="290" y="22" text-anchor="middle" fill="#8a8073" font-size="10.2">Note: Hull\u2019s "drive" is just a summary of external conditions (hours without food) \u2014</text><text x="290" y="38" text-anchor="middle" fill="#8a8073" font-size="10.2">so he avoids Skinner\u2019s "explanatory fiction" error. Rats bred unemotional \u2192 run regardless.</text></g>
+ </svg>`,
+ points:[
+  ['1','<b>Quantitative theory.</b> Hull expressed behaviour as a formula: <b>sEr = D \u00d7 H</b> (net reaction potential = Drive \u00d7 Habit), mimicking physics.'],
+  ['2','<b>Drive vs Habit.</b> <b>D</b> (e.g. hours without food) <b>energises</b> behaviour \u2014 how much; <b>H</b> (times performed before) <b>directs</b> it \u2014 which way.'],
+  ['3','<b>Operationally defined.</b> All three variables are defined by observable external conditions, so Hull avoids Skinner\u2019s "explanatory fiction" trap.'],
+  ['4','<b>Character.</b> Learning is gradual/incremental, atomistic (the whole is just the sum of parts), built from S\u2013R bonds.'],
+  ['5','<b>Why it failed.</b> New findings forced ever more terms (K, W\u2026); it grew complex instead of simplifying \u2014 Lakatos\u2019 "degenerating problem shift". Largely forgotten today.']
+ ],
+ hook:'Drive \u00d7 Habit = behaviour. Drive is the engine, habit is the steering \u2014 but the formula kept bloating.',
+ exam:'<b>Bank it:</b> sEr = D \u00d7 H \u00b7 gradual \u00b7 S\u2013R \u00b7 atomistic \u00b7 degenerating problem shift (Lakatos).'
+},
+{
+ id:'tolman', sec:'Neobehaviourism', tag:'Tolman\u2019s Purposive Behaviourism',
+ title:'Tolman\u2019s <em>purposive</em> behaviourism',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="Tolman theory">
+  <text x="330" y="32" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="22">The rat builds a MAP \u2014 behaviourism\u2019s bridge to cognition</text>
+  <text x="330" y="53" text-anchor="middle" fill="#8a8073" font-size="12">Gestalt-influenced (Koffka): wholes, goals and purpose \u2014 not just chained reflexes.</text>
+  <g transform="translate(40,74)">
+    <rect width="280" height="150" rx="12" fill="#0f1411" stroke="#6fae73" stroke-width="1.6"/>
+    <text x="140" y="26" text-anchor="middle" fill="#9fd6a2" font-size="13" font-weight="700">Cognitive map</text>
+    <g transform="translate(60,40)">
+      <rect width="160" height="86" rx="5" fill="none" stroke="#6fae73" stroke-width="1.4"/>
+      <line x1="40" y1="0" x2="40" y2="58" stroke="#3a3025" stroke-width="6"/>
+      <line x1="100" y1="28" x2="100" y2="86" stroke="#3a3025" stroke-width="6"/>
+      <path d="M14,76 L14,16 L70,16 L70,46 L130,46 L130,14" fill="none" stroke="#7fa6c9" stroke-width="2.4" stroke-dasharray="4 3"/>
+      <circle cx="14" cy="76" r="5" fill="#9fd6a2"/><circle cx="130" cy="14" r="5" fill="#e3c891"/>
+    </g>
+    <text x="140" y="142" text-anchor="middle" fill="#8a8073" font-size="9.5">rat learns the layout, then goes straight to goal</text>
+  </g>
+  <g transform="translate(340,74)">
+    <rect width="280" height="150" rx="12" fill="#16130f" stroke="#9c8049"/>
+    <text x="140" y="26" text-anchor="middle" fill="#e3c891" font-size="13" font-weight="700">Key ideas</text>
+    <text x="18" y="50" fill="#b8b0a2" font-size="10.4">\u2022 S\u2013S bonds (stimulus\u2013stimulus), not S\u2013R</text>
+    <text x="18" y="70" fill="#b8b0a2" font-size="10.4">\u2022 MOLAR & purposive: behaviour aims at goals</text>
+    <text x="18" y="90" fill="#b8b0a2" font-size="10.4">\u2022 ACTS (arriving) &gt; actions (each step)</text>
+    <text x="18" y="110" fill="#b8b0a2" font-size="10.4">\u2022 learning is ALL-or-NOTHING (insight)</text>
+    <text x="18" y="130" fill="#b8b0a2" font-size="10.4">\u2022 intervening vars: expectancy, purpose</text>
+  </g>
+  <g transform="translate(40,238)"><rect width="280" height="92" rx="11" fill="#16130f" stroke="#9c8049"/><text x="140" y="24" text-anchor="middle" fill="#e3c891" font-size="11.5" font-weight="700">vs Hull (contrast)</text><text x="18" y="46" fill="#b8b0a2" font-size="10.2">Hull: gradual, S\u2013R, atomistic, mechanistic</text><text x="18" y="64" fill="#b8b0a2" font-size="10.2">Tolman: all-or-nothing, S\u2013S, molar, purposive</text><text x="18" y="82" fill="#8a8073" font-size="9.5">even used different rat strains \u2192 different results</text></g>
+  <g transform="translate(340,238)"><rect width="280" height="92" rx="11" fill="#221c13" stroke="#c9a96e"/><text x="140" y="24" text-anchor="middle" fill="#e3c891" font-size="11.5" font-weight="700">Why he matters</text><text x="18" y="46" fill="#b8b0a2" font-size="10.2">"cognitive map" ANTICIPATES cognitive</text><text x="18" y="64" fill="#b8b0a2" font-size="10.2">psychology \u2014 the transition figure</text><text x="18" y="82" fill="#b8b0a2" font-size="10.2">late: treated vars as hypothetical constructs</text></g>
+  <g transform="translate(40,344)" font-size="10.3">
+    <text x="0" y="0" fill="#c9a96e" font-size="12" font-weight="700">All-or-nothing vs gradual learning</text>
+    <line x1="40" y1="60" x2="40" y2="140" stroke="#3a3025"/><line x1="40" y1="140" x2="280" y2="140" stroke="#3a3025"/>
+    <path d="M48,135 C90,132 120,128 150,60 C151,60 280,58 280,58" fill="none" stroke="#7fa6c9" stroke-width="2.4"/>
+    <text x="160" y="100" fill="#a6c4e0" font-size="9.5">Tolman: sudden jump (insight)</text>
+    <path d="M320,135 C360,128 400,80 470,64 C500,58 540,56 560,55" fill="none" stroke="#9c8049" stroke-width="2.4" transform="translate(0,0)"/>
+    <line x1="320" y1="60" x2="320" y2="140" stroke="#3a3025"/><line x1="320" y1="140" x2="560" y2="140" stroke="#3a3025"/>
+    <text x="440" y="100" fill="#c9a96e" font-size="9.5">Hull: smooth, gradual</text>
+  </g>
+  <rect x="40" y="500" width="580" height="38" rx="9" fill="#15120f" stroke="#3a3025"/>
+  <text x="330" y="524" text-anchor="middle" fill="#c9a96e" font-size="11.5">Tolman keeps behaviourist rigour but smuggles the mind back in via the cognitive map.</text>
+ </svg>`,
+ points:[
+  ['1','<b>Cognitive map.</b> Tolman\u2019s rats build an internal <b>map</b> of the maze, then head straight to the goal \u2014 evidence of internal representation, not blind S\u2013R chains.'],
+  ['2','<b>S\u2013S bonds, molar & purposive.</b> Learning links stimulus to stimulus; behaviour is goal-directed ("acts" like arriving, rather than each "action"/step).'],
+  ['3','<b>All-or-nothing learning.</b> The animal either "gets it" or doesn\u2019t (insight) \u2014 vs Hull\u2019s smooth, gradual strengthening.'],
+  ['4','<b>Intervening variables.</b> Expectancy and purpose, kept operationally defined; late in life he reframed them as <b>hypothetical constructs</b>.'],
+  ['5','<b>Why he matters.</b> Gestalt-influenced (Koffka), the "cognitive map" <b>anticipates cognitive psychology</b> \u2014 Tolman is the bridge out of behaviourism.']
+ ],
+ hook:'Tolman\u2019s rat doesn\u2019t grope step-by-step \u2014 it MAPS the maze and walks straight to dinner.',
+ exam:'<b>Contrast pairs:</b> Hull = S\u2013R, gradual, atomistic \u00b7 Tolman = S\u2013S, all-or-nothing, molar/purposive, cognitive map.'
+},
+{
+ id:'chomsky', sec:'Cognitive Paradigm', tag:'Chomsky & the Fall',
+ title:'Chomsky\u2019s critique & <em>the fall of behaviourism</em>',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="Chomsky critique and fall of behaviourism">
+  <defs><marker id="arc" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#c9a96e"/></marker></defs>
+  <text x="330" y="32" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="22">Why behaviourism lost its crown</text>
+  <text x="330" y="53" text-anchor="middle" fill="#8a8073" font-size="12">Three forces \u2014 a famous debate, exhaustion, and a cultural shift.</text>
+  <g transform="translate(40,70)"><rect width="580" height="120" rx="12" fill="#16130f" stroke="#c77b6b" stroke-width="1.6"/>
+    <text x="290" y="26" text-anchor="middle" fill="#e2a89b" font-size="13" font-weight="700">\u2460 Chomsky vs Skinner (the headline reason)</text>
+    <g transform="translate(20,38)" font-size="10.3">
+      <rect width="250" height="64" rx="9" fill="#1c1916" stroke="#9c8049"/><text x="125" y="22" text-anchor="middle" fill="#e3c891" font-weight="700">Skinner \u00b7 Verbal Behavior (1957)</text><text x="125" y="42" text-anchor="middle" fill="#b8b0a2">language = learned by reinforcement</text><text x="125" y="56" text-anchor="middle" fill="#b8b0a2">+ association (S\u2013R principles)</text>
+      <text x="285" y="38" text-anchor="middle" fill="#c77b6b" font-size="18" font-weight="700">\u2260</text>
+      <g transform="translate(310,0)"><rect width="250" height="64" rx="9" fill="#1c1916" stroke="#6fae73"/><text x="125" y="22" text-anchor="middle" fill="#9fd6a2" font-weight="700">Chomsky\u2019s review (1959)</text><text x="125" y="42" text-anchor="middle" fill="#b8b0a2">innate "language acquisition</text><text x="125" y="56" text-anchor="middle" fill="#b8b0a2">device" \u2014 not just learning</text></g>
+    </g>
+  </g>
+  <g transform="translate(40,202)">
+    <g><rect width="282" height="74" rx="11" fill="#1c1916" stroke="#3a3025"/><text x="141" y="24" text-anchor="middle" fill="#e3c891" font-size="11.5" font-weight="700">\u2461 Ran out of steam</text><text x="141" y="44" text-anchor="middle" fill="#b8b0a2" font-size="10">rats, T-mazes & Skinner boxes were</text><text x="141" y="60" text-anchor="middle" fill="#b8b0a2" font-size="10">fully explored \u2014 little new to find</text></g>
+    <g transform="translate(298,0)"><rect width="282" height="74" rx="11" fill="#1c1916" stroke="#3a3025"/><text x="141" y="24" text-anchor="middle" fill="#e3c891" font-size="11.5" font-weight="700">\u2462 Cultural shift</text><text x="141" y="44" text-anchor="middle" fill="#b8b0a2" font-size="10">factories \u2192 COMPUTERS (1950s/60s)</text><text x="141" y="60" text-anchor="middle" fill="#b8b0a2" font-size="10">new technology = new metaphor</text></g>
+  </g>
+  <g transform="translate(40,292)">
+    <rect width="580" height="150" rx="12" fill="#16130f" stroke="#9c8049"/>
+    <text x="290" y="26" text-anchor="middle" fill="#e3c891" font-size="13" font-weight="700">Differences from behaviourism</text>
+    <g font-size="10.3">
+      <g transform="translate(20,40)"><rect width="265" height="96" rx="9" fill="#1c1916" stroke="#c77b6b"/><text x="132" y="22" text-anchor="middle" fill="#e2a89b" font-weight="700">BEHAVIOURIST</text><text x="16" y="44" fill="#b8b0a2">\u2022 explains behaviour SHARED with rats</text><text x="16" y="62" fill="#b8b0a2">\u2022 no theory, or intervening variables</text><text x="16" y="80" fill="#b8b0a2">\u2022 question: how is behaviour conditioned?</text></g>
+      <g transform="translate(295,40)"><rect width="265" height="96" rx="9" fill="#1c1916" stroke="#6fae73"/><text x="132" y="22" text-anchor="middle" fill="#9fd6a2" font-weight="700">COGNITIVE</text><text x="16" y="44" fill="#b8b0a2">\u2022 explains behaviours NOT shared w/ rats</text><text x="16" y="62" fill="#b8b0a2">\u2022 uses hypothetical constructs</text><text x="16" y="80" fill="#b8b0a2">\u2022 question: how do we process info?</text></g>
+    </g>
+  </g>
+  <rect x="40" y="454" width="580" height="64" rx="11" fill="#221c13" stroke="#c9a96e"/>
+  <text x="330" y="478" text-anchor="middle" fill="#e3c891" font-size="12.5" font-weight="700">A NEW QUESTION, not just a better answer</text>
+  <text x="330" y="498" text-anchor="middle" fill="#b8b0a2" font-size="10.3">The Skinner\u2013Chomsky clash was rare in explaining the SAME thing. Cognitive psychology mostly rose by</text>
+  <text x="330" y="513" text-anchor="middle" fill="#b8b0a2" font-size="10.3">asking questions behaviourism never asked \u2014 it builds on, rather than disproves, behaviourism.</text>
+ </svg>`,
+ points:[
+  ['1','<b>Chomsky vs Skinner.</b> Skinner\u2019s <i>Verbal Behavior</i> (1957) said language is learned by reinforcement; Chomsky\u2019s 1959 review argued for an innate <b>language acquisition device</b>.'],
+  ['2','<b>The headline, but oversimplified.</b> This debate is famous for "killing" behaviourism, though Chomsky\u2019s own claims were also criticised \u2014 it was a catalyst, not the whole story.'],
+  ['3','<b>Ran out of steam.</b> After decades of rats, T-mazes and Skinner boxes, there was little new to discover from S\u2013R principles.'],
+  ['4','<b>Cultural shift.</b> The move from factory production lines to <b>computers</b> (1950s\u201360s) gave psychology a new metaphor and new questions.'],
+  ['5','<b>Behaviourist vs cognitive.</b> Behaviourism explains behaviour shared with rats using no/few theoretical terms; cognitive psychology explains human-specific behaviour with hypothetical constructs \u2014 a <b>new question</b>, not just a better answer.']
+ ],
+ hook:'Behaviourism didn\u2019t get proven WRONG \u2014 it got OUT-QUESTIONED (and out-metaphored by the computer).',
+ exam:'<b>Dates:</b> Skinner Verbal Behavior 1957 \u00b7 Chomsky review 1959 \u00b7 key idea = innate language acquisition device.'
+},
+{
+ id:'infoproc', sec:'Cognitive Paradigm', tag:'Information Processing & Control',
+ title:'Information processing, <em>computers & control systems</em>',
+ svg:`<svg viewBox="0 0 660 560" role="img" aria-label="Information processing and control systems">
+  <defs><marker id="ari" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#c9a96e"/></marker></defs>
+  <text x="330" y="30" text-anchor="middle" class="svg-title" fill="#e3c891" font-size="21">The mind as an information processor</text>
+  <text x="40" y="60" fill="#c9a96e" font-size="12.5" font-weight="700">The computer metaphor (Broadbent)</text>
+  <g transform="translate(0,70)" font-size="10">
+    <rect x="40" y="0" width="120" height="42" rx="7" fill="#221e19" stroke="#7fa6c9"/><text x="100" y="19" text-anchor="middle" fill="#a6c4e0">INPUT</text><text x="100" y="33" text-anchor="middle" fill="#8a8073" font-size="8.5">stimulus / senses</text>
+    <line x1="160" y1="21" x2="198" y2="21" stroke="#c9a96e" stroke-width="1.6" marker-end="url(#ari)"/>
+    <rect x="200" y="0" width="170" height="42" rx="7" fill="#221c13" stroke="#e3c891"/><text x="285" y="19" text-anchor="middle" fill="#e3c891" font-weight="700">PROCESS / STORE</text><text x="285" y="33" text-anchor="middle" fill="#8a8073" font-size="8.5">memory, attention</text>
+    <line x1="370" y1="21" x2="408" y2="21" stroke="#c9a96e" stroke-width="1.6" marker-end="url(#ari)"/>
+    <rect x="410" y="0" width="120" height="42" rx="7" fill="#221e19" stroke="#7fa6c9"/><text x="470" y="19" text-anchor="middle" fill="#a6c4e0">OUTPUT</text><text x="470" y="33" text-anchor="middle" fill="#8a8073" font-size="8.5">behaviour / solution</text>
+    <text x="285" y="62" text-anchor="middle" fill="#8a8073" font-size="9.5">information can\u2019t be stored as S\u2013R bonds \u2014 it needs internal representation</text>
+  </g>
+  <g transform="translate(40,152)">
+    <text x="0" y="0" fill="#c9a96e" font-size="12.5" font-weight="700">The formula re-labelled \u2014 the mind returns</text>
+    <g transform="translate(0,12)" font-size="10">
+      <rect width="150" height="34" rx="7" fill="#16130f" stroke="#3a3025"/><text x="75" y="22" text-anchor="middle" fill="#b8b0a2">Stimulus \u2192 O \u2192 Response</text>
+      <line x1="158" y1="17" x2="196" y2="17" stroke="#c9a96e" stroke-width="1.5" marker-end="url(#ari)"/>
+      <rect x="200" y="0" width="380" height="34" rx="7" fill="#221c13" stroke="#e3c891"/><text x="390" y="22" text-anchor="middle" fill="#e3c891" font-weight="700">Situation/Environment \u2192 PERSON \u2192 Behaviour</text>
+    </g>
+  </g>
+  <g transform="translate(40,212)" font-size="10">
+    <rect width="282" height="86" rx="10" fill="#0f1411" stroke="#6fae73"/><text x="141" y="22" text-anchor="middle" fill="#9fd6a2" font-size="11" font-weight="700">Hypothetical construct</text><text x="16" y="42" fill="#b8b0a2">REALLY exists ("ontological status")</text><text x="16" y="58" fill="#b8b0a2">has "surplus meaning" beyond measures</text><text x="16" y="74" fill="#b8b0a2">e.g. memory, intelligence, beliefs</text>
+    <rect x="298" y="0" width="282" height="86" rx="10" fill="#16130f" stroke="#9c8049"/><text x="439" y="22" text-anchor="middle" fill="#e3c891" font-size="11" font-weight="700">Intervening variable</text><text x="314" y="42" fill="#b8b0a2">just a SHORTHAND for measurements</text><text x="314" y="58" fill="#b8b0a2">no claim that it exists</text><text x="314" y="74" fill="#b8b0a2">"intelligence is what IQ tests measure"</text>
+  </g>
+  <text x="40" y="324" fill="#c9a96e" font-size="12.5" font-weight="700">Control systems: psychology "modelled" on technology (Fig 4.1)</text>
+  <g transform="translate(70,334)" font-size="9.3">
+    <rect x="0" y="10" width="78" height="30" rx="6" fill="#1c1916" stroke="#3a3025"/><text x="39" y="29" text-anchor="middle" fill="#ece6db">Goal</text>
+    <line x1="78" y1="25" x2="106" y2="25" stroke="#c9a96e" stroke-width="1.4" marker-end="url(#ari)"/>
+    <rect x="108" y="10" width="84" height="30" rx="6" fill="#221c13" stroke="#e3c891"/><text x="150" y="29" text-anchor="middle" fill="#e3c891">Decision</text>
+    <line x1="192" y1="25" x2="220" y2="25" stroke="#c9a96e" stroke-width="1.4" marker-end="url(#ari)"/>
+    <rect x="222" y="10" width="92" height="30" rx="6" fill="#1c1916" stroke="#3a3025"/><text x="268" y="29" text-anchor="middle" fill="#ece6db">Motivation</text>
+    <line x1="314" y1="25" x2="342" y2="25" stroke="#c9a96e" stroke-width="1.4" marker-end="url(#ari)"/>
+    <rect x="344" y="10" width="92" height="30" rx="6" fill="#1c1916" stroke="#3a3025"/><text x="390" y="29" text-anchor="middle" fill="#ece6db">Behaviour</text>
+    <line x1="390" y1="40" x2="390" y2="68" stroke="#7fa6c9" stroke-width="1.4"/><line x1="390" y1="68" x2="316" y2="68" stroke="#7fa6c9" stroke-width="1.4" marker-end="url(#ari)"/>
+    <rect x="222" y="56" width="92" height="30" rx="6" fill="#0f1411" stroke="#7fa6c9"/><text x="268" y="75" text-anchor="middle" fill="#a6c4e0">Environment</text>
+    <line x1="222" y1="71" x2="172" y2="71" stroke="#7fa6c9" stroke-width="1.4" marker-end="url(#ari)"/>
+    <rect x="92" y="56" width="78" height="30" rx="6" fill="#0f1411" stroke="#7fa6c9"/><text x="131" y="71" text-anchor="middle" fill="#a6c4e0" font-size="8.4">Stimulus/input</text>
+    <line x1="131" y1="56" x2="140" y2="44" stroke="#7fa6c9" stroke-width="1.4" marker-end="url(#ari)"/>
+    <text x="200" y="104" text-anchor="middle" fill="#8a8073" font-size="9">FEEDBACK loop: behaviour changes environment \u2192 new input \u2192 adjust (like a thermostat)</text>
+  </g>
+  <rect x="40" y="452" width="580" height="66" rx="11" fill="#221c13" stroke="#c9a96e"/>
+  <text x="330" y="476" text-anchor="middle" fill="#e3c891" font-size="11.5" font-weight="700">"Psychological model" = same FORM as a technology, different CONTENT</text>
+  <text x="330" y="496" text-anchor="middle" fill="#b8b0a2" font-size="10.3">A model car shares a real car\u2019s form but not its parts. Cognitive theories borrow the form of computers</text>
+  <text x="330" y="511" text-anchor="middle" fill="#b8b0a2" font-size="10.3">& control systems to explain information processing \u2014 making mental content respectable again.</text>
+ </svg>`,
+ points:[
+  ['1','<b>Computer metaphor.</b> Minds, like computers, take <b>input \u2192 process & store \u2192 output</b>. Information can\u2019t be captured as S\u2013R bonds \u2014 it needs internal representation (Broadbent: attention, memory).'],
+  ['2','<b>The mind returns.</b> S\u2192O\u2192R is re-labelled <b>Situation/Environment \u2192 Person \u2192 Behaviour</b>; the O-variable becomes a person variable.'],
+  ['3','<b>Construct vs intervening variable.</b> A <b>hypothetical construct</b> really exists (ontological status, "surplus meaning"), e.g. memory; an <b>intervening variable</b> is just a shorthand for measurements.'],
+  ['4','<b>Control systems (Fig 4.1).</b> Psychology is "modelled" on technology with <b>feedback loops</b> \u2014 behaviour changes the environment, which feeds back as new input (like a thermostat).'],
+  ['5','<b>"Psychological model".</b> Shares the <b>form</b> of a technology but not its <b>content</b> (model car vs real car) \u2014 borrowing computers/control systems to explain information processing.']
+ ],
+ hook:'Input \u2192 process \u2192 output, with a feedback loop: the computer gave the mind permission to exist again.',
+ exam:'<b>Key distinction:</b> hypothetical construct (real, ontological status) vs intervening variable (just a measurement summary).'
+}
+];
+</script>
+<script id="data-cards">
+const TOPICS=['Predecessors','Psychometrics','American Psych','Applied Psych','American vs European','Introspection','Thorndike','Behaviourism','Neobehaviourism','Cognitive Paradigm'];
+const CARDS=[
+ {t:'Predecessors',q:'Franz Gall is associated with\u2026',a:'<b>Phrenology</b> \u2014 the (false) idea that faculties sit in brain organs readable as skull bumps. Localisation idea right; method pseudoscience.'},
+ {t:'Predecessors',q:'What did Broca\u2019s patient "Tan" reveal?',a:'Damage to the left frontal region (<b>Broca\u2019s area</b>) impairs <b>speech production</b> \u2014 early evidence of localisation.'},
+ {t:'Predecessors',q:'Why is Phineas Gage important?',a:'An iron rod destroyed his <b>frontal lobe</b>; he survived but his personality changed \u2192 frontal lobe governs personality/control.'},
+ {t:'Predecessors',q:'Helmholtz: what did measuring nerve speed prove?',a:'Neural conduction takes <b>measurable time</b> (~27 m/s in frogs) \u2014 mental events aren\u2019t instantaneous, making the mind measurable.'},
+ {t:'Predecessors',q:'Helmholtz\u2019s "unconscious inference"?',a:'The flat, ambiguous retinal image is automatically interpreted into a likely 3-D scene \u2192 perception is an <b>active construction</b>.'},
+ {t:'Predecessors',q:'Donders\u2019 method of subtraction?',a:'Time a simple task and one with an extra mental stage; subtract \u2192 the duration of that hidden stage (e.g. choice \u2248 80 ms). The first <b>mental chronometry</b>.'},
+ {t:'Predecessors',q:'Weakness of Donders\u2019 subtraction method?',a:'It assumes <b>pure insertion</b> \u2014 that adding a stage leaves the others unchanged. If false, the subtraction is invalid.'},
+ {t:'Psychometrics',q:'What did Galton study that Wundt didn\u2019t?',a:'<b>Individual differences</b> \u2014 how people vary \u2014 rather than the typical/average mind. Founder of psychometrics.'},
+ {t:'Psychometrics',q:'Galton\u2019s statistical contribution?',a:'Pioneered <b>correlation</b> and regression; showed traits follow a <b>normal distribution</b>. Coined "nature vs nurture" and "eugenics".'},
+ {t:'Psychometrics',q:'Why was the Binet\u2013Simon scale (1905) created?',a:'France\u2019s new universal schooling needed to identify children needing extra help (1904 commission). An applied tool.'},
+ {t:'Psychometrics',q:'Did Binet believe in a single "general intelligence"?',a:'No \u2014 he measured <b>many faculties</b>. The single "g factor" came ~20 years later from <b>Spearman</b> via factor analysis.'},
+ {t:'Psychometrics',q:'Binet\u2019s view of what a test score means?',a:'A <b>guide for teaching</b>, not a fixed label on the child \u2014 contrasting later, harsher uses of IQ.'},
+ {t:'American Psych',q:'Why is William James "father of American psychology"?',a:'He made psychology <b>applied</b>; taught the first US course (1872) and wrote <i>Principles of Psychology</i> (1890). Founded <b>functionalism</b>.'},
+ {t:'American Psych',q:'James\u2019 "stream of consciousness"?',a:'Consciousness is a continuous <b>flow</b> ("coalescence"), not Wundt\u2019s separate building blocks ("brick wall").'},
+ {t:'American Psych',q:'Main weakness of James\u2019 educational advice?',a:'It rested on observation/theory and was <b>never experimentally tested</b> (habits from "native reactions", learning by association).'},
+ {t:'Applied Psych',q:'M\u00fcnsterberg\u2019s field and key book?',a:'<b>Forensic psychology</b>. "Father of applied psychology"; <i>On the Witness Stand</i> (1908) showed eyewitnesses are unreliable.'},
+ {t:'Applied Psych',q:'Four things M\u00fcnsterberg demonstrated about witnesses?',a:'<b>Suggestibility</b>, <b>false memory</b> (prejudice warps recall), <b>false confessions</b> under pressure, and lie-detection via reaction time to "guilty" words.'},
+ {t:'Applied Psych',q:'M\u00fcnsterberg\u2019s 3 forensic principles?',a:'Take testimony ASAP; never use <b>leading questions</b>; a witness can sincerely swear to a memory that is false.'},
+ {t:'Applied Psych',q:'Witmer\u2019s contribution?',a:'Coined "<b>clinical psychology</b>" and opened the world\u2019s first psychology clinic (1896); stressed measurement and the environment.'},
+ {t:'Applied Psych',q:'What case did Witmer\u2019s clinic begin with?',a:'A boy who couldn\u2019t spell (today: <b>dyslexia</b>). The clinic was run by a <b>psychologist</b>, not a physician \u2014 a new profession.'},
+ {t:'Applied Psych',q:'What defines "applied" research for M\u00fcnsterberg?',a:'The <b>intent</b> to solve a practical problem (like engineering relates to physics) \u2014 not whether it happens to have application.'},
+ {t:'American vs European',q:'Why was "pure" prized in Europe but "applied" in America?',a:'Europe\u2019s hereditary class system saw applied work as low-class; American wealth came from <b>practical success</b>, so applied earned status.'},
+ {t:'American vs European',q:'Why did Wundt insist psychology be a "pure" science?',a:'So it would fit high-status <b>university</b> life rather than lower-status technical colleges.'},
+ {t:'American vs European',q:'Three "aims" of research?',a:'<b>Pure</b> (intrinsic knowledge), <b>Applied</b> (solve a problem), <b>Translational</b> (turn theory into real use).'},
+ {t:'American vs European',q:'Structuralism vs functionalism?',a:'<b>Structuralism</b> (Wundt/Titchener): what the mind is MADE of \u2014 pure. <b>Functionalism</b> (James/Dewey/Angell): what the mind is FOR \u2014 applied. Both used introspection.'},
+ {t:'Introspection',q:'Two reasons introspection was abandoned?',a:'(1) It <b>couldn\u2019t explain</b> some thought/behaviour; (2) it <b>wasn\u2019t replicable</b> \u2014 different labs got different results.'},
+ {t:'Introspection',q:'Marbe, Watt and Ach each showed what?',a:'<b>Marbe</b>: weight judgements "just happen". <b>Watt</b>: object names appear with no conscious steps. <b>Ach</b>: "determining tendency" \u2014 goal-directed acts with no conscious intention.'},
+ {t:'Introspection',q:'The "imageless thought" controversy?',a:'W\u00fcrzburg/Woodworth said thought can be imageless; Wundt/Titchener said images always accompany thought. <b>Never resolved</b> \u2192 introspection isn\u2019t replicable.'},
+ {t:'Thorndike',q:'Thorndike\u2019s Law of Effect?',a:'Responses followed by <b>satisfaction</b> are "stamped in" (recur); those followed by discomfort are "stamped out". Found via the puzzle box (cats).'},
+ {t:'Thorndike',q:'What\u2019s circular about the Law of Effect?',a:'"Satisfaction" is defined by its own effect \u2014 an act is "satisfying" because it recurs, and recurs because it\u2019s "satisfying".'},
+ {t:'Thorndike',q:'Why is Thorndike a "precursor" to behaviourism?',a:'He used objective <b>animal experiments</b> and <b>S\u2013R bonds</b> before behaviourism was named; his Law of Effect feeds into Skinner\u2019s operant conditioning.'},
+ {t:'Behaviourism',q:'Watson\u2019s "methodological" behaviourism?',a:'Reject introspection because the <b>method</b> is unreliable; use objective observation. Goal of psychology = prediction & control of behaviour.'},
+ {t:'Behaviourism',q:'Little Albert \u2014 label the conditioning.',a:'White rat = NS\u2192<b>CS</b>; loud bang = <b>UCS</b> \u2192 fear = <b>UCR</b>\u2192<b>CR</b>. Fear generalised to furry objects. Neuroses can be conditioned.'},
+ {t:'Behaviourism',q:'Skinner\u2019s "explanatory fiction"?',a:'A theoretical term (e.g. "fear") <b>inferred from the very behaviour it claims to explain</b> \u2014 circular, so redundant. Reduce S\u2192O\u2192R to <b>S\u2192R</b>.'},
+ {t:'Behaviourism',q:'Skinner\u2019s contributions to psychology?',a:'<b>Operant conditioning</b> + Skinner box; philosophy (<i>Walden Two</i>, <i>Beyond Freedom & Dignity</i>); teaching machines; the "aircrib". Prefers reinforcement over punishment.'},
+ {t:'Behaviourism',q:'How does Skinner avoid the explanatory fiction?',a:'He defines a reinforcer purely as "<b>whatever increases behaviour</b>" \u2014 no inner cause invented, so no circularity.'},
+ {t:'Neobehaviourism',q:'Hull\u2019s formula and its meaning?',a:'<b>sEr = D \u00d7 H</b> (reaction potential = Drive \u00d7 Habit). Drive energises; habit directs. Learning gradual; S\u2013R bonds.'},
+ {t:'Neobehaviourism',q:'Why did Hull\u2019s theory fail (Lakatos)?',a:'New data forced ever more terms (K, W\u2026), making it more complex not simpler \u2014 a "<b>degenerating problem shift</b>".'},
+ {t:'Neobehaviourism',q:'Tolman\u2019s "cognitive map" + bond type?',a:'Rats build an internal <b>cognitive map</b>; behaviour is molar/purposive; learning all-or-nothing via <b>S\u2013S bonds</b>. Anticipates cognitive psychology.'},
+ {t:'Neobehaviourism',q:'What does "operationally defined" mean?',a:'Defined in terms of <b>observable operations/effects</b>. Neobehaviourists allow organism variables only if operationally defined.'},
+ {t:'Cognitive Paradigm',q:'What triggered behaviourism\u2019s decline?',a:'<b>Chomsky\u2019s critique</b> of Skinner\u2019s <i>Verbal Behavior</i> (innate language device); research "running out of steam"; and the cultural shift to <b>computers</b>.'},
+ {t:'Cognitive Paradigm',q:'Chomsky vs Skinner on language?',a:'Skinner (1957): language is learned by reinforcement. Chomsky (1959): an innate <b>language acquisition device</b> \u2014 not just S\u2013R learning.'},
+ {t:'Cognitive Paradigm',q:'Hypothetical construct vs intervening variable?',a:'A <b>hypothetical construct</b> really exists (ontological status, "surplus meaning"), e.g. memory; an <b>intervening variable</b> is just a shorthand summary of measurements.'},
+ {t:'Cognitive Paradigm',q:'How did the cognitive paradigm differ from behaviourism?',a:'It asked a <b>new question</b> \u2014 how do we process information? \u2014 using the computer metaphor and internal representations. It builds on, not disproves, behaviourism.'},
+ {t:'Cognitive Paradigm',q:'What is a "control system" model (Fig 4.1)?',a:'Psychology modelled on technology with a <b>feedback loop</b>: goal \u2192 decision \u2192 behaviour \u2192 environment \u2192 new input \u2192 adjust (like a thermostat).'}
+];
+
+const MCQS=[
+ {q:'Gall\u2019s phrenology is best described as\u2026',o:['Correct about localisation, wrong in its skull-bump method','Entirely correct and still used today','A theory of nerve conduction speed','The first intelligence test'],c:0,e:'Gall\u2019s idea that functions are <b>localised</b> was broadly right, but reading them from skull bumps was pseudoscience.'},
+ {q:'Broca\u2019s area, revealed by patient "Tan", controls\u2026',o:['Vision','Speech production','Hunger','Balance'],c:1,e:'"Tan" could understand but only say "tan"; damage to the left frontal region impairs <b>speech production</b>.'},
+ {q:'What did measuring the nerve impulse\u2019s speed (Helmholtz) establish?',o:['That thought is instantaneous','That mental processes take measurable time','That the mind is non-physical','That images always accompany thought'],c:1,e:'Conduction takes measurable time, so mental events can be <b>timed and measured</b>.'},
+ {q:'In Donders\u2019 method of subtraction, choice RT \u2212 simple RT gives\u2026',o:['Total reaction time','The time for the extra mental step (choosing)','Nerve conduction speed','The error rate'],c:1,e:'Subtracting the simpler task isolates the duration of the <b>extra mental stage</b>.'},
+ {q:'The key weakness of Donders\u2019 subtraction method is its assumption of\u2026',o:['Pure insertion','Operational definition','Reactive inhibition','Ontological status'],c:0,e:'"<b>Pure insertion</b>" assumes adding a stage leaves the others unchanged; if false, the subtraction is invalid.'},
+ {q:'Galton is the founder of which field?',o:['Clinical psychology','Psychometrics / individual differences','Forensic psychology','Radical behaviourism'],c:1,e:'Galton studied how individuals <b>differ</b>, pioneering correlation and mental testing.'},
+ {q:'Unlike Spearman, Binet believed intelligence was\u2026',o:['A single general factor (g)','Many separate faculties','Entirely inherited and fixed','Impossible to measure'],c:1,e:'Binet measured <b>many faculties</b>; the single "g" came later from Spearman via factor analysis.'},
+ {q:'M\u00fcnsterberg is best known for founding\u2026',o:['Industrial psychology','Forensic psychology','Cognitive neuroscience','Psychometrics'],c:1,e:'His <i>On the Witness Stand</i> showed eyewitnesses are unreliable \u2014 the basis of <b>forensic psychology</b>.'},
+ {q:'Witmer\u2019s place in history is for\u2026',o:['The first intelligence test','Coining "clinical psychology" & opening the first clinic','The Little Albert study','The cognitive map'],c:1,e:'Witmer coined the term and opened the world\u2019s first psychology <b>clinic</b> (1896), starting with a spelling case.'},
+ {q:'For M\u00fcnsterberg, what makes research "applied"?',o:['It uses rats','The intent to solve a practical problem','It avoids statistics','It is done in Germany'],c:1,e:'Applied research is defined by the <b>intent</b> to solve a practical problem (engineering : physics).'},
+ {q:'Structuralism (Wundt/Titchener) asked primarily\u2026',o:['What is the mind FOR?','What is the mind MADE OF?','How do we process information?','How is behaviour reinforced?'],c:1,e:'Structuralism broke consciousness into its <b>elements</b>; functionalism asked what the mind is for.'},
+ {q:'Why did applied psychology flourish in America but "pure" in Europe?',o:['America had no universities','Europe\u2019s class system saw applied work as low-status','Americans rejected Darwin','Europeans invented computers first'],c:1,e:'Europe\u2019s hereditary classes prized non-applied work; American status came from <b>practical success</b>.'},
+ {q:'The two reasons introspection was abandoned were that it\u2026',o:['Was too expensive and slow','Couldn\u2019t explain some behaviour AND wasn\u2019t replicable','Was banned by the APA','Required computers'],c:1,e:'It failed to explain higher thought (Marbe/Watt/Ach) and gave different results in different labs (imageless thought).'},
+ {q:'Ach\u2019s "determining tendency" refers to\u2026',o:['Goal-directed behaviour with no conscious intention','A reflex to loud noise','The g factor','A reinforcement schedule'],c:0,e:'E.g. intending to go to the shops but driving home \u2014 a goal pursued <b>without conscious awareness</b> of the intention.'},
+ {q:'A flaw in Thorndike\u2019s Law of Effect is that "satisfaction" is\u2026',o:['Operationally defined','Circular (defined by its own effect)','A hypothetical construct','Measured in milliseconds'],c:1,e:'An act is "satisfying" because it recurs, and recurs because it\u2019s "satisfying" \u2014 <b>circular</b>.'},
+ {q:'In Little Albert, the white rat began as the ___ and became the ___.',o:['UCS; UCR','NS; CS','CR; UCS','CS; UCS'],c:1,e:'The rat was a neutral stimulus (NS) that, paired with the loud bang (UCS), became the <b>conditioned stimulus (CS)</b>.'},
+ {q:'Skinner\u2019s "explanatory fiction" criticism says terms like "fear" are\u2026',o:['Essential to all science','Inferred from the very behaviour they explain (circular)','Always physiological','Operationally defined'],c:1,e:'Such terms merely <b>redescribe</b> behaviour; Skinner reduced S\u2192O\u2192R to S\u2192R.'},
+ {q:'Hull\u2019s theory sEr = D \u00d7 H means reaction potential equals\u2026',o:['Drive \u00d7 Habit','Drive \u00f7 Habit','Stimulus \u00d7 Response','Drive + Incentive'],c:0,e:'Drive <b>energises</b> behaviour and habit <b>directs</b> it; Hull\u2019s theory was quantitative and gradual.'},
+ {q:'Why did Hull\u2019s programme "degenerate" (Lakatos)?',o:['It ignored all data','It kept adding terms to fit new data, growing more complex','It rejected mathematics','It was never published'],c:1,e:'A good theory simplifies; Hull\u2019s kept adding terms (K, W\u2026) to patch new findings \u2014 a <b>degenerating problem shift</b>.'},
+ {q:'Tolman\u2019s "cognitive map" is significant because it\u2026',o:['Proved S\u2013R theory','Anticipated cognitive psychology','Disproved Darwin','Measured nerve speed'],c:1,e:'It implies internal representation \u2014 Tolman is the <b>bridge</b> from behaviourism to the cognitive paradigm.'},
+ {q:'Which best captures the cognitive paradigm\u2019s relationship to behaviourism?',o:['It proved behaviourism completely wrong','It asked a NEW question (information) and builds on behaviourism','It returned to introspection as the main method','It rejected all theoretical terms'],c:1,e:'Cognitive psychology asks how we <b>process information</b> (computer metaphor) and builds on rather than disproves behaviourism.'},
+ {q:'A hypothetical construct differs from an intervening variable because it\u2026',o:['Is just a summary of measurements','Really exists (has ontological status & surplus meaning)','Can never be measured','Only applies to rats'],c:1,e:'A <b>hypothetical construct</b> (e.g. memory) is assumed to truly exist; an intervening variable is only a shorthand for measurements.'}
+];
+</script>
+<script id="engine">
+(function(){
+'use strict';
+const views=document.querySelectorAll('.view');
+const btns=document.querySelectorAll('.navbtn');
+const main=document.getElementById('main');
+function show(v){views.forEach(s=>s.classList.toggle('active',s.id===v));btns.forEach(b=>b.classList.toggle('active',b.dataset.view===v));main.scrollTop=0;}
+btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+document.getElementById('sideFoot').innerHTML='<b>'+LESSONS.length+'</b> visual lessons \u00b7 <b>'+CARDS.length+'</b> flashcards \u00b7 <b>'+MCQS.length+'</b> exam questions.<br>One lesson per checklist item.';
+
+/* OVERVIEW grouped by checklist category (array order) */
+(function(){
+  const order=[],groups={};
+  LESSONS.forEach((l,i)=>{if(!groups[l.sec]){groups[l.sec]=[];order.push(l.sec);}groups[l.sec].push({l,i});});
+  let html='';
+  order.forEach(sec=>{
+    html+=`<div class="ov-section-label">${sec}<span class="cn">${groups[sec].length} lesson${groups[sec].length>1?'s':''}</span></div><div class="ov-section-rule"></div><div class="grid">`;
+    groups[sec].forEach(({l,i})=>{
+      const plain=l.title.replace(/<[^>]+>/g,'');
+      html+=`<div class="card" data-i="${i}"><div class="num">Lesson ${i+1}</div><h3>${plain}</h3><p>${l.points[0][1].replace(/<[^>]+>/g,'')}</p><span class="tag">${l.tag}</span></div>`;
+    });
+    html+='</div>';
+  });
+  const wrap=document.getElementById('ov-content');
+  wrap.innerHTML=html;
+  wrap.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{loadLesson(+c.dataset.i);show('lessons');}));
+})();
+
+/* LESSONS */
+const sel=document.getElementById('lessonSelect');
+LESSONS.forEach((l,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${l.title.replace(/<[^>]+>/g,'')}`;sel.appendChild(o);});
+let cur=0;
+function loadLesson(i){
+  cur=(i+LESSONS.length)%LESSONS.length;const l=LESSONS[cur];sel.value=cur;
+  document.getElementById('lpCount').textContent=`Lesson ${cur+1} / ${LESSONS.length}`;
+  const pts=l.points.map(p=>`<li><span class="b">${p[0]}</span>${p[1]}</li>`).join('');
+  document.getElementById('lesson-mount').innerHTML=`<div class="lesson-shell"><div class="lesson-top"><div class="ltag">${l.sec} \u00b7 ${l.tag}</div><h3>${l.title}</h3></div><div class="lesson-body"><div class="diagram-wrap">${l.svg}</div><div class="lesson-side"><div class="side-h">Key points</div><ul class="points">${pts}</ul><div class="exam">\u{1F4CC} ${l.exam}</div><div class="hook"><div class="hl">\u2605 Memory hook</div><p>${l.hook}</p></div></div></div></div>`;
+  main.scrollTop=0;
+}
+document.getElementById('prev').addEventListener('click',()=>loadLesson(cur-1));
+document.getElementById('next').addEventListener('click',()=>loadLesson(cur+1));
+sel.addEventListener('change',()=>loadLesson(+sel.value));
+loadLesson(0);
+
+/* FLASHCARDS */
+let fcFilter='All',fcData=CARDS.slice();
+const fcFilters=document.getElementById('fc-filters'),fcGrid=document.getElementById('fc-grid'),fcCount=document.getElementById('fcCount');
+['All',...TOPICS].forEach(t=>{const b=document.createElement('button');b.className='chip'+(t==='All'?' active':'');b.textContent=t;b.addEventListener('click',()=>{fcFilter=t;fcFilters.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c===b));renderFC();});fcFilters.appendChild(b);});
+function renderFC(){
+  const list=fcFilter==='All'?fcData:fcData.filter(c=>c.t===fcFilter);
+  fcCount.textContent=`${list.length} card${list.length!==1?'s':''}`;
+  fcGrid.innerHTML=list.map(c=>`<div class="flip"><div class="flip-in"><div class="face face-f"><div class="ftag">${c.t}</div><div class="q">${c.q}</div><div class="hint"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Click to flip</div></div><div class="face face-b"><div class="ftag">Answer</div><div class="a">${c.a}</div></div></div></div>`).join('');
+  fcGrid.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('flipped')));
+}
+document.getElementById('shuffle').addEventListener('click',()=>{for(let i=fcData.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcData[i],fcData[j]]=[fcData[j],fcData[i]];}renderFC();});
+document.getElementById('resetfc').addEventListener('click',()=>{fcData=CARDS.slice();fcFilter='All';fcFilters.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.textContent==='All'));renderFC();});
+renderFC();
+
+/* MCQ */
+const mount=document.getElementById('mcq-mount'),bar=document.getElementById('mcqBar'),scoreEl=document.getElementById('mcqScore'),totalEl=document.getElementById('mcqTotal');
+let answered,score;const KEY=['A','B','C','D'];
+function initMCQ(){
+  answered=new Array(MCQS.length).fill(false);score=0;totalEl.textContent=MCQS.length;scoreEl.textContent=0;bar.style.width='0%';
+  mount.innerHTML=MCQS.map((m,qi)=>`<div class="q-card" data-q="${qi}"><div class="qn">Question ${qi+1} of ${MCQS.length}</div><div class="qt">${m.q}</div><div class="opts">${m.o.map((opt,oi)=>`<div class="opt" data-q="${qi}" data-o="${oi}"><span class="key">${KEY[oi]}</span><span>${opt}</span></div>`).join('')}</div><div class="explain" id="ex-${qi}"><div class="et"></div><div class="eb"></div></div></div>`).join('')+`<div class="mcq-end" id="mcqEnd" style="display:none"><h3 id="endScore"></h3><p id="endMsg"></p><button class="btn" id="endRestart"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Try again</button></div>`;
+  mount.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',pick));
+  document.getElementById('endRestart').addEventListener('click',initMCQ);
+}
+function pick(e){
+  const o=e.currentTarget,qi=+o.dataset.q,oi=+o.dataset.o;if(answered[qi])return;answered[qi]=true;
+  const m=MCQS[qi];
+  mount.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(el=>{el.classList.add('locked');const i=+el.dataset.o;if(i===m.c)el.classList.add('correct');else if(i===oi)el.classList.add('wrong');});
+  const ok=oi===m.c;if(ok)score++;scoreEl.textContent=score;
+  const done=answered.filter(Boolean).length;bar.style.width=(done/MCQS.length*100)+'%';
+  const ex=document.getElementById('ex-'+qi);ex.classList.add('show',ok?'ok':'no');
+  ex.querySelector('.et').textContent=ok?'\u2713 Correct':'\u2717 Not quite \u2014 answer: '+KEY[m.c];
+  ex.querySelector('.eb').innerHTML=m.e;
+  if(done===MCQS.length){const end=document.getElementById('mcqEnd');end.style.display='block';document.getElementById('endScore').textContent=score+' / '+MCQS.length;const pct=score/MCQS.length;document.getElementById('endMsg').textContent=pct===1?'Flawless. You\u2019ve mastered Theme 2.':pct>=.8?'Strong pass \u2014 exam-ready. Review the few you missed.':pct>=.6?'Solid start. Revisit the lessons for the misses and retry.':'Keep going \u2014 work through the lessons and flashcards, then come back.';end.scrollIntoView({behavior:'smooth'});}
+}
+document.getElementById('resetmcq').addEventListener('click',initMCQ);
+initMCQ();
+document.addEventListener('keydown',e=>{if(document.getElementById('lessons').classList.contains('active')){if(e.key==='ArrowLeft')loadLesson(cur-1);if(e.key==='ArrowRight')loadLesson(cur+1);}});
+})();
+</script>
+</body>
+</html>
